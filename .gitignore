@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+release/
+FINAL_CHROME_STORE_UPLOAD/
+*.zip
+*.log
+.env
+.env.*
+Thumbs.db
+.DS_Store

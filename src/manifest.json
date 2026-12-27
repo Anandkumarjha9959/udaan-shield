@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "name": "UDAAN Shield",
+  "short_name": "UDAAN Shield",
+  "version": "2.0.0",
+  "author": "Anand",
+  "homepage_url": "https://udaan.live",
+  "description": "Private, local-first browser protection with Adaptive Shield, Cyber Defence, Download Guardian Pro, and YouTube Studio.",
+  "minimum_chrome_version": "121",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "UDAAN Shield",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/cosmetic.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "scripting",
+    "storage",
+    "downloads",
+    "notifications",
+    "alarms",
+    "tabs",
+    "activeTab",
+    "contextMenus",
+    "privacy",
+    "contentSettings",
+    "browsingData"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "easylist", "enabled": true, "path": "rulesets/easylist.json" },
+      { "id": "easyprivacy", "enabled": true, "path": "rulesets/easyprivacy.json" },
+      { "id": "hagezi_light", "enabled": true, "path": "rulesets/hagezi-light.json" },
+      { "id": "hagezi_pro", "enabled": false, "path": "rulesets/hagezi-pro.json" },
+      { "id": "annoyances_popups", "enabled": false, "path": "rulesets/annoyances-popups.json" },
+      { "id": "cookie_banners", "enabled": false, "path": "rulesets/cookie-banners.json" },
+      { "id": "tracking_params", "enabled": true, "path": "rulesets/tracking-params.json" },
+      { "id": "threats", "enabled": true, "path": "rulesets/threats.json" }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["rulesets/cosmetic/*.json", "rulesets/cosmetic/*.css"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self';"
+  }
+}

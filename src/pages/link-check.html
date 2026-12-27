@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UDAAN Shield — Link Safety Check</title>
+    <link rel="stylesheet" href="../styles/obsidian-aurora.css" />
+    <link rel="stylesheet" href="link-check.css" />
+  </head>
+  <body>
+    <main class="lc-shell">
+      <div class="lc-card">
+        <div class="lc-head">
+          <img src="../assets/udaan-logo.svg" alt="" width="34" height="34" />
+          <span class="oa-pill neutral" id="lc-badge">Checking link…</span>
+        </div>
+
+        <h1 id="lc-title">Link Safety Check</h1>
+        <p class="lc-sub" id="lc-summary">Analyzed strictly on your device without visiting the destination.</p>
+
+        <div class="lc-meta">
+          <div class="lc-row">
+            <span>Destination website</span>
+            <strong id="lc-host">—</strong>
+          </div>
+          <div class="lc-row">
+            <span>Full address</span>
+            <code id="lc-url">—</code>
+          </div>
+          <div class="lc-row" id="lc-params-row" hidden>
+            <span>Tracking tags found</span>
+            <strong id="lc-params">—</strong>
+          </div>
+        </div>
+
+        <ul class="lc-signals" id="lc-signals" hidden></ul>
+
+        <p class="lc-note" id="lc-note">No known threats detected does not guarantee a website is completely safe.</p>
+
+        <div class="lc-actions">
+          <button id="btn-clean-copy" class="oa-btn primary" type="button" hidden>Copy clean link</button>
+          <button id="btn-open-link" class="oa-btn secondary" type="button">Open link</button>
+          <button id="btn-close" class="oa-btn ghost" type="button">Close</button>
+        </div>
+        <p id="lc-status" class="lc-status" role="status"></p>
+      </div>
+    </main>
+    <script type="module" src="link-check.js"></script>
+  </body>
+</html>

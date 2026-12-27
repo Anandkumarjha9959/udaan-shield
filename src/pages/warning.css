@@ -1,0 +1,99 @@
+/* src/pages/warning.css — Obsidian Aurora Threat Interstitial */
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(640px 420px at 50% 0%, rgba(255, 107, 122, 0.14), transparent 70%),
+    radial-gradient(520px 360px at 80% 100%, rgba(139, 124, 255, 0.1), transparent 70%),
+    var(--bg-primary);
+}
+
+.warn-card {
+  width: 100%;
+  max-width: 560px;
+  background: var(--glass-bg);
+  border: 1px solid rgba(255, 107, 122, 0.28);
+  border-radius: var(--radius-xl);
+  padding: 34px;
+  box-shadow: var(--shadow-card);
+}
+
+.warn-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.warn-subtitle {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.warn-meta {
+  display: grid;
+  gap: 14px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+}
+
+.meta-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+
+.warn-meta strong {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  word-break: break-all;
+}
+
+.warn-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.warn-details {
+  margin: 0 0 22px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.warn-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.warn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.warn-status {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--danger);
+  min-height: 16px;
+}

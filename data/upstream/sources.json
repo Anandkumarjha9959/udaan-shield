@@ -1,0 +1,91 @@
+{
+  "fetchedAt": "2026-12-26T17:26:40.565Z",
+  "sources": {
+    "easylist": {
+      "id": "easylist",
+      "file": "easylist.txt",
+      "url": "https://easylist.to/easylist/easylist.txt",
+      "finalUrl": "https://easylist.to/easylist/easylist.txt",
+      "attribution": "EasyList (https://easylist.to/)",
+      "sha256": "9fa32e06c38766ef8c17d67e896119b811e05586c4ac2d75d052c7989050f5c7",
+      "bytes": 2241873,
+      "lineCount": 85915,
+      "contentType": "text/plain; charset=utf-8",
+      "etag": "W/\"6b2ff5a1-223551\"",
+      "lastModifiedHeader": "Sat, 26 Dec 2026 17:13:05 GMT",
+      "header": {
+        "formatHeader": "[Adblock Plus 2.0]",
+        "title": "EasyList",
+        "version": "202612261712",
+        "lastModified": "26 Dec 2026 17:12 UTC",
+        "expires": "4 days (update frequency)",
+        "homepage": "https://easylist.to/",
+        "licence": "https://easylist.to/pages/licence.html",
+        "rawHeaderLines": [
+          "[Adblock Plus 2.0]",
+          "! Version: 202612261712",
+          "! Title: EasyList",
+          "! Last modified: 26 Dec 2026 17:12 UTC",
+          "! Expires: 4 days (update frequency)",
+          "! Commit: f81b8d6c527ecf240451ce7beb784ab5e9449c25",
+          "! *** easylist:template_header.txt ***",
+          "! ",
+          "! Please report any unblocked adverts or problems",
+          "! in the forums (https://forums.lanik.us/)",
+          "! or via e-mail (easylist@protonmail.com).",
+          "! ",
+          "! Homepage: https://easylist.to/",
+          "! Licence: https://easylist.to/pages/licence.html",
+          "! GitHub issues: https://github.com/easylist/easylist/issues",
+          "! GitHub pull requests: https://github.com/easylist/easylist/pulls",
+          "! ",
+          "! -----------------------General advert blocking filters-----------------------!",
+          "! *** easylist:easylist/easylist_general_block.txt ***"
+        ]
+      }
+    },
+    "easyprivacy": {
+      "id": "easyprivacy",
+      "file": "easyprivacy.txt",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "finalUrl": "https://easylist.to/easylist/easyprivacy.txt",
+      "attribution": "EasyPrivacy (https://easylist.to/)",
+      "sha256": "2978a3cc541b0fb1a70219fdcf185f184e44699438a98333c9cee2999c81a9ad",
+      "bytes": 1535755,
+      "lineCount": 58018,
+      "contentType": "text/plain; charset=utf-8",
+      "etag": "W/\"6b2ff5a1-176f0b\"",
+      "lastModifiedHeader": "Sat, 26 Dec 2026 17:13:05 GMT",
+      "header": {
+        "formatHeader": "[Adblock Plus 1.1]",
+        "title": "EasyPrivacy",
+        "version": "202612261712",
+        "lastModified": "26 Dec 2026 17:12 UTC",
+        "expires": "4 days (update frequency)",
+        "homepage": "https://easylist.to/",
+        "licence": "https://easylist.to/pages/licence.html",
+        "rawHeaderLines": [
+          "[Adblock Plus 1.1]",
+          "! Version: 202612261712",
+          "! Title: EasyPrivacy",
+          "! Last modified: 26 Dec 2026 17:12 UTC",
+          "! Expires: 4 days (update frequency)",
+          "! Commit: f81b8d6c527ecf240451ce7beb784ab5e9449c25",
+          "! *** easylist:template_header.txt ***",
+          "! ",
+          "! Please report any unblocked adverts or problems",
+          "! in the forums (https://forums.lanik.us/)",
+          "! or via e-mail (easylist@protonmail.com).",
+          "! ",
+          "! Homepage: https://easylist.to/",
+          "! Licence: https://easylist.to/pages/licence.html",
+          "! GitHub issues: https://github.com/easylist/easylist/issues",
+          "! GitHub pull requests: https://github.com/easylist/easylist/pulls",
+          "! ",
+          "! -----------------General tracking systems-----------------!",
+          "! *** easylist:easyprivacy/easyprivacy_general.txt ***"
+        ]
+      }
+    }
+  }
+}

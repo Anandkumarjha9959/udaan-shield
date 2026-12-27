@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-ui-mode="simple">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UDAAN Shield — Dashboard</title>
+    <link rel="stylesheet" href="../styles/obsidian-aurora.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Simplified 5-item Sidebar -->
+      <aside class="sidebar" aria-label="Dashboard navigation">
+        <div class="sb-brand">
+          <img src="../assets/udaan-logo.svg" alt="" width="34" height="34" />
+          <div>
+            <div class="sb-title">UDAAN Shield</div>
+            <div class="sb-sub">Private Protection</div>
+          </div>
+        </div>
+
+        <nav class="sb-nav" role="tablist" aria-orientation="vertical">
+          <button class="nav-item active" type="button" data-view="home" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" type="button" data-view="protection" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Protection</span>
+          </button>
+          <button class="nav-item" type="button" data-view="youtube" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>YouTube Studio</span>
+          </button>
+          <button class="nav-item" type="button" data-view="privacy" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Privacy &amp; Safety</span>
+          </button>
+          <button class="nav-item" type="button" data-view="settings" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sb-footer">
+          <div class="mode-switch-row" title="Switch between Simple and Advanced views">
+            <span class="mode-label">Advanced mode</span>
+            <label class="oa-switch" aria-label="Toggle Advanced mode">
+              <input type="checkbox" id="opt-adv-mode-sb" />
+              <span class="oa-switch-track"></span>
+            </label>
+          </div>
+          <div class="sb-badge">
+            <span class="dot-ok"></span>
+            <span>Private · Local-only</span>
+          </div>
+          <div class="sb-ver" id="sb-version">Version 2.0.0</div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-area">
+        <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+        <!-- 1. HOME -->
+        <section class="view active" id="view-home">
+          <header class="page-head">
+            <div>
+              <h1>Home</h1>
+              <p>Everything you need to keep your browsing calm, fast, and private.</p>
+            </div>
+            <div class="head-actions">
+              <button id="ov-pause-btn" class="oa-btn secondary sm" type="button">Pause 15 min</button>
+              <button id="ov-resume-btn" class="oa-btn primary sm" type="button" hidden>Resume</button>
+            </div>
+          </header>
+
+          <div class="hero-panel" id="ov-hero">
+            <div class="hero-left">
+              <div class="hero-shield-wrap">
+                <img src="../assets/udaan-logo.svg" alt="" width="64" height="64" />
+              </div>
+              <div>
+                <div class="hero-pill-row">
+                  <span id="ov-status-pill" class="oa-pill success">Recommended</span>
+                </div>
+                <h2 id="ov-hero-title">You’re protected</h2>
+                <p id="ov-hero-desc">Strong protection against ads, trackers, and risky sites with smooth browsing.</p>
+              </div>
+            </div>
+            <div class="hero-right">
+              <label class="oa-switch" aria-label="Master protection switch">
+                <input type="checkbox" id="opt-enabled" />
+                <span class="oa-switch-track"></span>
+              </label>
+              <span id="ov-switch-label" class="switch-caption">On</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Ads blocked</span>
+              <strong class="metric-value" id="ov-stat-ads">—</strong>
+              <span class="metric-hint">Automatic ad filtering</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Trackers blocked</span>
+              <strong class="metric-value" id="ov-stat-trackers">—</strong>
+              <span class="metric-hint">Cross-site tracking</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Risky sites stopped</span>
+              <strong class="metric-value" id="ov-stat-threats">—</strong>
+              <span class="metric-hint">Known scams &amp; malware</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Downloads checked</span>
+              <strong class="metric-value" id="ov-stat-downloads">0</strong>
+              <span class="metric-hint" id="ov-stat-flagged">0 warnings</span>
+            </div>
+          </div>
+          <p class="honesty-banner" id="ov-stats-note"></p>
+
+          <div class="section-grid-2">
+            <div class="card">
+              <div class="card-head">
+                <h3>Protection Health</h3>
+                <span class="oa-pill success" id="ov-health-pill">Checking…</span>
+              </div>
+              <div class="kv-list" id="ov-health-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Quick Switches</h3>
+                <button class="oa-btn ghost sm" type="button" data-jump="protection">All options</button>
+              </div>
+              <div class="control-stack">
+                <div class="toggle-line">
+                  <div><strong>Ad blocking</strong><span>Stops banners and ad networks.</span></div>
+                  <label class="oa-switch"><input type="checkbox" data-ruleset="easylist" /><span class="oa-switch-track"></span></label>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Tracker blocking</strong><span>Prevents invisible tracking.</span></div>
+                  <label class="oa-switch"><input type="checkbox" data-ruleset="easyprivacy" /><span class="oa-switch-track"></span></label>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Clean links</strong><span>Removes tracking tags from URLs.</span></div>
+                  <label class="oa-switch"><input type="checkbox" data-ruleset="tracking_params" /><span class="oa-switch-track"></span></label>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Scam &amp; malware shield</strong><span>Warns before risky sites open.</span></div>
+                  <label class="oa-switch"><input type="checkbox" data-ruleset="threats" /><span class="oa-switch-track"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Download Checks</h3>
+              <button class="oa-btn ghost sm" type="button" data-jump="privacy">Download safety</button>
+            </div>
+            <div id="ov-recent-activity"></div>
+          </div>
+        </section>
+
+        <!-- 2. PROTECTION -->
+        <section class="view" id="view-protection">
+          <header class="page-head">
+            <div>
+              <h1>Protection</h1>
+              <p>Pick a comfort level and manage trusted websites.</p>
+            </div>
+            <div class="head-actions">
+              <button id="btn-reset-protection" class="oa-btn secondary sm" type="button">Reset to default</button>
+            </div>
+          </header>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Smart Protection Level</h3>
+              <span class="oa-pill success" id="prot-profile-badge">Recommended</span>
+            </div>
+            <div class="seg-group" id="dash-profile-group" role="radiogroup" aria-label="Protection level">
+              <button type="button" class="seg-btn" data-profile="balanced" role="radio">Recommended</button>
+              <button type="button" class="seg-btn" data-profile="strict" role="radio">Stronger protection</button>
+              <button type="button" class="seg-btn" data-profile="maximum" role="radio">Maximum privacy</button>
+            </div>
+            <p class="card-desc mt-8" id="prot-profile-note"></p>
+          </div>
+
+          <div class="card-grid-2">
+            <div class="feature-card">
+              <div class="fc-head">
+                <h3>Ad Blocking</h3>
+                <label class="oa-switch"><input type="checkbox" data-ruleset="easylist" /><span class="oa-switch-track"></span></label>
+              </div>
+              <p>Stops banner ads and ad networks before pages finish loading.</p>
+            </div>
+            <div class="feature-card">
+              <div class="fc-head">
+                <h3>Clean Up Empty Ad Spaces</h3>
+                <label class="oa-switch"><input type="checkbox" id="opt-cosmetic" /><span class="oa-switch-track"></span></label>
+              </div>
+              <p>Hides leftover empty ad boxes so articles stay clean and readable.</p>
+            </div>
+            <div class="feature-card">
+              <div class="fc-head">
+                <h3>YouTube Ad Protection</h3>
+                <label class="oa-switch"><input type="checkbox" id="opt-yt-enabled" /><span class="oa-switch-track"></span></label>
+              </div>
+              <p>Keeps YouTube cleaner while preserving captions, seeking, and livestreams.</p>
+            </div>
+            <div class="feature-card">
+              <div class="fc-head">
+                <h3>Pop-up Guard</h3>
+                <label class="oa-switch"><input type="checkbox" id="opt-popup-guard" /><span class="oa-switch-track"></span></label>
+              </div>
+              <p>Blocks unwanted pop-ups while letting sign-in and checkout windows work normally.</p>
+            </div>
+            <div class="feature-card">
+              <div class="fc-head">
+                <h3>Hide Cookie Banners</h3>
+                <label class="oa-switch"><input type="checkbox" data-ruleset="cookie_banners" /><span class="oa-switch-track"></span></label>
+              </div>
+              <p>Hides common consent pop-ups. Turn off if a site asks you to accept preferences.</p>
+            </div>
+            <div class="feature-card adv-only">
+              <div class="fc-head">
+                <h3>Generic Page Cleanup</h3>
+                <label class="oa-switch"><input type="checkbox" id="opt-generic-cosmetic" /><span class="oa-switch-track"></span></label>
+              </div>
+              <p>Applies broad generic cosmetic selectors across websites.</p>
+            </div>
+          </div>
+
+          <!-- Adaptive Shield (2.0 RC — Local Incremental Learning) -->
+          <div class="card" id="adaptive-card">
+            <div class="card-head">
+              <div>
+                <h3>Adaptive Shield</h3>
+                <p class="card-desc">Automatically learns new advertisement patterns to improve your protection. Everything runs strictly on your device.</p>
+              </div>
+              <label class="oa-switch" aria-label="Toggle Adaptive Shield">
+                <input type="checkbox" id="opt-adaptive-enabled" />
+                <span class="oa-switch-track"></span>
+              </label>
+            </div>
+            <div class="kv-list mt-8" id="adaptive-summary-list">
+              <div class="kv-row"><span>Learning status</span><span class="oa-pill success" id="as-status-pill">Active</span></div>
+              <div class="kv-row"><span>Confirmed learned rules</span><strong id="as-rules-count">0</strong></div>
+              <div class="kv-row"><span>Pending suggestions</span><strong id="as-cands-count">0</strong></div>
+              <div class="kv-row"><span>Observations recorded</span><strong id="as-obs-count">0</strong></div>
+            </div>
+            <div class="btn-row">
+              <button id="btn-as-undo" class="oa-btn secondary sm" type="button">Undo last change</button>
+              <button id="btn-as-reset" class="oa-btn secondary sm" type="button">Reset learning</button>
+            </div>
+            <div id="as-candidates-box" class="mt-12"></div>
+            <div id="as-rules-box" class="mt-12"></div>
+            <div class="adv-only mt-12">
+              <p class="card-desc mb-12">Incremental online feature weights (uncalibrated local scoring weights — not probabilities).</p>
+              <div id="as-weights-box" class="table-wrap"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Trusted Websites</h3>
+            <p class="card-desc">Sites listed here skip ad and layout filtering. Use “Fix this website” in the popup first if a page just looks slightly off.</p>
+            <form id="form-allowlist" class="inline-form">
+              <input id="input-allow-host" type="text" placeholder="Enter a website, e.g. example.com" autocomplete="off" />
+              <button class="oa-btn primary" type="submit">Add website</button>
+            </form>
+            <ul id="allowlist-ul" class="chip-list"></ul>
+          </div>
+
+          <div class="card adv-only">
+            <h3>Hidden Page Elements</h3>
+            <p class="card-desc">Elements you hid using the popup crosshair tool.</p>
+            <ul id="custom-cosmetic-ul" class="chip-list"></ul>
+          </div>
+
+          <div class="card adv-only">
+            <h3>Custom Filter Rules</h3>
+            <p class="card-desc">Standard syntax like <code>||ads.example.com^</code> or <code>@@||trusted.example.com^</code>. Invalid lines are safely rejected.</p>
+            <textarea id="textarea-custom-rules" rows="6" placeholder="! One rule per line&#10;||tracker.example.test^$third-party"></textarea>
+            <div class="btn-row">
+              <button id="btn-save-custom" class="oa-btn primary" type="button">Save &amp; Apply</button>
+              <button id="btn-rollback-custom" class="oa-btn secondary" type="button">Restore Previous</button>
+              <span id="custom-rule-msg" class="inline-msg" role="status"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. YOUTUBE STUDIO -->
+        <section class="view" id="view-youtube">
+          <header class="page-head">
+            <div>
+              <h1>YouTube Studio</h1>
+              <p>Compact player controls, smooth livestream catch-up, clear audio presets, and distraction-free viewing.</p>
+            </div>
+            <div class="head-actions">
+              <button id="btn-reset-youtube" class="oa-btn secondary sm" type="button">Reset to default</button>
+            </div>
+          </header>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Live Stream Latency Settings</h3>
+                <p class="card-desc">Compact controls for YouTube livestreams. Estimated live-edge delay is separate from broadcaster-to-viewer latency.</p>
+              </div>
+              <div class="head-actions">
+                <button id="ys-preset-ultra" class="oa-btn primary sm" type="button">Ultra Live Preset</button>
+                <button id="ys-lat-reset" class="oa-btn secondary sm" type="button">Reset settings</button>
+              </div>
+            </div>
+            <div class="lat-grid">
+              <div class="lat-row"><span>Enable rate change</span><label class="oa-switch"><input type="checkbox" id="ys-lat-enabled" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Catch-up rate (1.05–16×)</span><input id="ys-lat-rate" type="number" min="1.05" max="16" step="0.05" class="oa-select oa-num" /></div>
+              <div class="lat-row"><span>Aggressive mode</span><label class="oa-switch"><input type="checkbox" id="ys-lat-aggr" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Buffer threshold (s)</span><input id="ys-lat-buf" type="number" min="0" max="30" step="0.5" class="oa-select oa-num" /></div>
+              <div class="lat-row"><span>Auto adjust buffer threshold</span><label class="oa-switch"><input type="checkbox" id="ys-lat-autobuf" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Maximum delay (s)</span><input id="ys-lat-maxdelay" type="number" min="0.5" max="60" step="0.5" class="oa-select oa-num" /></div>
+              <div class="lat-row"><span>Seek to live head</span><label class="oa-switch"><input type="checkbox" id="ys-lat-seek" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Show overlay on livestreams</span><label class="oa-switch"><input type="checkbox" id="ys-lat-overlay" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Display playback rate</span><label class="oa-switch"><input type="checkbox" id="ys-disp-rate" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Display live latency</span><label class="oa-switch"><input type="checkbox" id="ys-disp-delay" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Display buffer health</span><label class="oa-switch"><input type="checkbox" id="ys-disp-buf" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Display ETA to live head</span><label class="oa-switch"><input type="checkbox" id="ys-disp-eta" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Display elapsed time</span><label class="oa-switch"><input type="checkbox" id="ys-disp-elapsed" /><span class="oa-switch-track"></span></label></div>
+              <div class="lat-row"><span>Show UDAAN button on player</span><label class="oa-switch"><input type="checkbox" id="ys-panel-visible" /><span class="oa-switch-track"></span></label></div>
+            </div>
+            <p class="caption-note">Warning: Aggressive mode may cause buffering on unstable connections. Shortcuts: <code>+</code> / <code>-</code> (±0.25×), <code>*</code> (reset 1×).</p>
+          </div>
+
+          <div class="section-grid-2">
+            <div class="card">
+              <h3>Playback &amp; Quality</h3>
+              <div class="control-stack">
+                <div class="toggle-line">
+                  <div><strong>Preferred playback speed</strong><span id="ys-speed-label">1.00×</span></div>
+                  <input id="ys-pref-speed" type="range" min="0.25" max="4" step="0.05" value="1" class="oa-range" />
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Preferred video quality</strong><span>Applied when YouTube exposes that quality level.</span></div>
+                  <select id="ys-pref-quality" class="oa-select">
+                    <option value="auto">Auto (YouTube default)</option>
+                    <option value="hd2160">2160p (4K)</option>
+                    <option value="hd1440">1440p</option>
+                    <option value="hd1080">1080p HD</option>
+                    <option value="hd720">720p HD</option>
+                    <option value="large">480p</option>
+                  </select>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Remember where I stopped</strong><span>Auto-resumes recent videos on this device.</span></div>
+                  <label class="oa-switch"><input type="checkbox" id="ys-auto-resume" /><span class="oa-switch-track"></span></label>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Auto-pause when switching tabs</strong><span>Pauses playback when you leave the YouTube tab.</span></div>
+                  <label class="oa-switch"><input type="checkbox" id="ys-auto-pause" /><span class="oa-switch-track"></span></label>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Auto cinema mode</strong><span>Expands videos into wide theater view automatically.</span></div>
+                  <label class="oa-switch"><input type="checkbox" id="ys-auto-cinema" /><span class="oa-switch-track"></span></label>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Keyboard shortcuts</strong><span><code>[</code> / <code>]</code> speed · <code>\</code> reset · <code>Shift+S</code> screenshot · <code>Alt+Shift+U</code> panel.</span></div>
+                  <label class="oa-switch"><input type="checkbox" id="ys-shortcuts" /><span class="oa-switch-track"></span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Sound &amp; Picture</h3>
+              <div class="control-stack">
+                <div class="toggle-line">
+                  <div><strong>Audio preset</strong><span>Simple 5-band tuning (only turns on when needed).</span></div>
+                  <select id="ys-eq-preset" class="oa-select">
+                    <option value="normal">Normal</option>
+                    <option value="clear_voice">Clear Voice</option>
+                    <option value="bass_boost">Bass Boost</option>
+                    <option value="music">Music</option>
+                    <option value="night_mode">Night Mode</option>
+                  </select>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Volume boost</strong><span id="ys-boost-label">100% (safe limiter)</span></div>
+                  <input id="ys-vol-boost" type="range" min="100" max="250" step="5" value="100" class="oa-range" />
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Volume normalization</strong><span>Evens out quiet dialogue and loud bursts.</span></div>
+                  <label class="oa-switch"><input type="checkbox" id="ys-vol-norm" /><span class="oa-switch-track"></span></label>
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Brightness</strong><span id="ys-br-label">100%</span></div>
+                  <input id="ys-brightness" type="range" min="50" max="175" step="5" value="100" class="oa-range" />
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Contrast</strong><span id="ys-ct-label">100%</span></div>
+                  <input id="ys-contrast" type="range" min="50" max="175" step="5" value="100" class="oa-range" />
+                </div>
+                <div class="toggle-line">
+                  <div><strong>Saturation</strong><span id="ys-sat-label">100%</span></div>
+                  <input id="ys-saturation" type="range" min="0" max="200" step="5" value="100" class="oa-range" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-grid-2">
+            <div class="card">
+              <h3>Cleaner YouTube</h3>
+              <div class="control-stack">
+                <div class="toggle-line"><div><strong>Hide Shorts</strong><span>Remove Shorts shelves and menu links.</span></div><label class="oa-switch"><input type="checkbox" id="ys-hide-shorts" /><span class="oa-switch-track"></span></label></div>
+                <div class="toggle-line"><div><strong>Hide recommended videos</strong><span>Stay focused on the video you opened.</span></div><label class="oa-switch"><input type="checkbox" id="ys-hide-rec" /><span class="oa-switch-track"></span></label></div>
+                <div class="toggle-line"><div><strong>Hide comments</strong><span>Hide the comments section under videos.</span></div><label class="oa-switch"><input type="checkbox" id="ys-hide-comments" /><span class="oa-switch-track"></span></label></div>
+                <div class="toggle-line"><div><strong>Hide end-screen cards</strong><span>Keep the end of videos unobstructed.</span></div><label class="oa-switch"><input type="checkbox" id="ys-hide-end" /><span class="oa-switch-track"></span></label></div>
+                <div class="toggle-line"><div><strong>Distraction-free mode</strong><span>Applies all four toggles above together.</span></div><label class="oa-switch"><input type="checkbox" id="ys-distraction-free" /><span class="oa-switch-track"></span></label></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Optional Sponsor Skipping (Opt-in)</h3>
+              <p class="card-desc">Off by default with zero external requests. When turned on, UDAAN Shield queries the community SponsorBlock service (<code>sponsor.ajay.app</code>) using only a 4-character SHA-256 hash prefix of the video ID — never your full URL or account.</p>
+              <div class="control-stack mt-8">
+                <div class="toggle-line">
+                  <div><strong>SponsorBlock mode</strong><span id="ys-sb-status">No requests are sent while disabled.</span></div>
+                  <select id="ys-sb-mode" class="oa-select">
+                    <option value="disabled">Off (no external requests)</option>
+                    <option value="manual">Show “Skip Sponsor” button</option>
+                    <option value="auto">Skip automatically</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PRIVACY & SAFETY (v1.4 Cyber Defence) -->
+        <section class="view" id="view-privacy">
+          <header class="page-head">
+            <div>
+              <h1>Privacy &amp; Safety</h1>
+              <p>Simple controls for scam blocking, download checks, permissions, and local cleanup.</p>
+            </div>
+            <div class="head-actions">
+              <button id="btn-reset-downloads" class="oa-btn secondary sm" type="button">Reset downloads</button>
+            </div>
+          </header>
+
+          <!-- Emergency Protection Mode -->
+          <div class="card emergency-card" id="emergency-card">
+            <div class="card-head">
+              <div>
+                <h3>Emergency Protection Mode</h3>
+                <p class="card-desc" id="emergency-desc">Temporarily activates strict threat blocking, pop-up protection, and high-confidence download interruption. Your previous settings are saved so you can restore in one click.</p>
+              </div>
+              <span class="oa-pill neutral" id="emergency-pill">Standard</span>
+            </div>
+            <div class="btn-row">
+              <button id="btn-emergency-on" class="oa-btn danger sm" type="button">Turn on Emergency Mode</button>
+              <button id="btn-emergency-off" class="oa-btn primary sm" type="button" hidden>Restore previous settings</button>
+            </div>
+          </div>
+
+          <!-- Security Checkup -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Security Checkup</h3>
+              <button id="btn-run-checkup" class="oa-btn secondary sm" type="button">Run checkup</button>
+            </div>
+            <div class="kv-list" id="checkup-list"></div>
+            <p class="caption-note">Shows verified local module status only. No arbitrary scores or fabricated percentages.</p>
+          </div>
+
+          <!-- Scam, Redirect & Fake Download Protection -->
+          <div class="card">
+            <h3>Scam &amp; Redirect Protection</h3>
+            <div class="control-stack">
+              <div class="toggle-line">
+                <div><strong>Scam &amp; phishing shield</strong><span>Warns about known phishing sites, look-alike domains, fake browser updates, and tech-support scams.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-scam-shield" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Redirect shield</strong><span>Reduces unwanted ad redirects and pop-unders while preserving sign-in, OAuth, and checkout pages.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-redirect-shield" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Fake download button detector</strong><span>Highlights deceptive download ads without hiding real download buttons.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-fake-dl" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Threat blocklist</strong><span>Blocks known scam, fake retail, and malware domains before pages load.</span></div>
+                <label class="oa-switch"><input type="checkbox" data-ruleset="threats" /><span class="oa-switch-track"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download Guardian Pro -->
+          <div class="card">
+            <h3>Download Guardian Pro</h3>
+            <div class="control-stack">
+              <div class="toggle-line">
+                <div><strong>Check downloads automatically</strong><span>Uses multiple signals: file type, origin, bursts, and Chrome Safe Browsing status.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-dg-enabled" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Show warning notifications</strong><span>Explains clearly why a download looked suspicious.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-dg-notify" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Detect unexpected download bursts</strong><span>Flags rapid multiple downloads started automatically.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-dg-burst" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Respect trusted websites</strong><span>Avoids extra prompts on sites you explicitly added to Trusted Websites.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-dg-trusted" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Stop disguised double extensions</strong><span>Interrupts names like <code>invoice.pdf.exe</code> automatically.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-dg-cancel-double" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Stop Chrome Safe Browsing alerts</strong><span>Interrupts downloads Chrome flags as dangerous.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-dg-cancel-danger" /><span class="oa-switch-track"></span></label>
+              </div>
+            </div>
+            <p class="caption-note">Metadata analysis only — not a byte-level antivirus scanner. Files already on disk are never silently deleted or executed.</p>
+          </div>
+
+          <!-- Advanced Privacy & WebRTC -->
+          <div class="card">
+            <h3>Privacy Protection</h3>
+            <div class="control-stack">
+              <div class="toggle-line">
+                <div><strong>Tracker blocking</strong><span>Stops analytics pixels, beacons, and third-party trackers.</span></div>
+                <label class="oa-switch"><input type="checkbox" data-ruleset="easyprivacy" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Extra telemetry shield</strong><span>Blocks common device, app, and cross-site metrics endpoints.</span></div>
+                <label class="oa-switch"><input type="checkbox" data-ruleset="hagezi_light" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Clean tracking links</strong><span>Strips tracking tags from links while keeping pages working.</span></div>
+                <label class="oa-switch"><input type="checkbox" data-ruleset="tracking_params" /><span class="oa-switch-track"></span></label>
+              </div>
+              <div class="toggle-line">
+                <div><strong>WebRTC IP exposure reduction</strong><span id="webrtc-status-text">Default keeps video calls smooth. Restrictive mode may affect some WebRTC calls.</span></div>
+                <select id="opt-webrtc" class="oa-select">
+                  <option value="default">Default (best call compatibility)</option>
+                  <option value="disable_non_proxied_udp">Reduce IP exposure</option>
+                </select>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Toolbar badge count</strong><span>Shows blocked items on the active tab icon.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-badge" /><span class="oa-switch-track"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Permission Guardian -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Permission Guardian</h3>
+              <button id="btn-refresh-perms" class="oa-btn secondary sm" type="button">Refresh</button>
+            </div>
+            <p class="card-desc mb-12">Shows configured Chrome permission defaults — not live camera or microphone activity.</p>
+            <div class="kv-list" id="perms-list"></div>
+          </div>
+
+          <!-- Privacy Cleaner -->
+          <div class="card">
+            <h3>Privacy Cleaner</h3>
+            <p class="card-desc mb-12">Saved passwords, bookmarks, and downloaded files on your computer are never removed.</p>
+            <div class="cleaner-grid">
+              <label class="mini-check"><input type="checkbox" id="cl-cache" checked /><span>Cached images &amp; files</span></label>
+              <label class="mini-check"><input type="checkbox" id="cl-history" /><span>Browsing history</span></label>
+              <label class="mini-check"><input type="checkbox" id="cl-downloads" /><span>Download history list</span></label>
+              <label class="mini-check"><input type="checkbox" id="cl-storage" /><span>Website storage (local/IndexedDB)</span></label>
+              <label class="mini-check"><input type="checkbox" id="cl-cookies" /><span>Cookies (may sign you out)</span></label>
+            </div>
+            <div class="btn-row">
+              <select id="cl-range" class="oa-select" aria-label="Time range">
+                <option value="hour">Last hour</option>
+                <option value="day">Last 24 hours</option>
+                <option value="week">Last 7 days</option>
+                <option value="all">All time</option>
+              </select>
+              <label class="mini-check"><input type="checkbox" id="cl-confirm" /><span>I confirm cleaning selected items</span></label>
+              <button id="btn-clean-data" class="oa-btn danger sm" type="button">Clean selected data</button>
+            </div>
+          </div>
+
+          <!-- Recent Security & Download Activity -->
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Security Activity</h3>
+              <button id="btn-clear-sec" class="oa-btn secondary sm" type="button">Clear log</button>
+            </div>
+            <div id="security-log-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Download Checks</h3>
+              <button id="btn-clear-dl" class="oa-btn secondary sm" type="button">Clear history</button>
+            </div>
+            <div id="download-log-box"></div>
+          </div>
+        </section>
+
+        <!-- 5. SETTINGS -->
+        <section class="view" id="view-settings">
+          <header class="page-head">
+            <div>
+              <h1>Settings</h1>
+              <p>Customize appearance, search options, or manage backups.</p>
+            </div>
+          </header>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="settings-search" type="search" placeholder="Search settings…" aria-label="Search settings" />
+          </div>
+
+          <div class="card searchable-item" data-search="theme appearance dark light system mode simple advanced interface">
+            <h3>Appearance &amp; Experience</h3>
+            <div class="control-stack">
+              <div class="toggle-line">
+                <div><strong>Theme</strong><span>Choose Dark, Light, or follow your system preference.</span></div>
+                <select id="opt-theme" class="oa-select">
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                  <option value="system">System</option>
+                </select>
+              </div>
+              <div class="toggle-line">
+                <div><strong>Advanced Mode</strong><span>Show technical filter lists, custom rule editors, and diagnostics.</span></div>
+                <label class="oa-switch"><input type="checkbox" id="opt-adv-mode" /><span class="oa-switch-track"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card searchable-item" data-search="backup export import restore stats reset json">
+            <h3>Backup &amp; Restore</h3>
+            <p class="card-desc">Save your preferences locally as a JSON file or restore from an earlier backup. Nothing is uploaded anywhere.</p>
+            <div class="btn-row">
+              <button id="btn-export" class="oa-btn primary" type="button">Export backup</button>
+              <label class="oa-btn secondary file-label">
+                Import backup
+                <input id="input-import" type="file" accept="application/json,.json" hidden />
+              </label>
+              <button id="btn-reset-stats" class="oa-btn secondary" type="button">Reset local stats</button>
+            </div>
+          </div>
+
+          <div class="card searchable-item adv-only" data-search="filter lists automatic updates rulesets easylist easyprivacy hagezi">
+            <div class="card-head">
+              <h3>Filter Lists (Advanced)</h3>
+              <button id="btn-update-filters" class="oa-btn primary sm" type="button">Update now</button>
+            </div>
+            <div class="toggle-line">
+              <div>
+                <strong>Automatic declarative updates</strong>
+                <span id="filter-update-status">Using bundled offline protection lists</span>
+              </div>
+              <label class="oa-switch"><input type="checkbox" id="opt-auto-update" /><span class="oa-switch-track"></span></label>
+            </div>
+            <div id="filters-list-box" class="filters-grid mt-12"></div>
+          </div>
+
+          <div class="card searchable-item adv-only" data-search="diagnostics dnr rule budget checksum sha256 storage health">
+            <div class="card-head">
+              <h3>Diagnostics &amp; Integrity (Advanced)</h3>
+              <button id="btn-refresh-diag" class="oa-btn secondary sm" type="button">Refresh</button>
+            </div>
+            <p class="card-desc mb-12">Live Chrome Declarative Net Request budget and bundled list integrity checksums.</p>
+            <div id="diag-grid" class="diag-grid"></div>
+            <div id="sources-box" class="table-wrap"></div>
+          </div>
+
+          <div class="card searchable-item" data-search="about license gpl open source version privacy anand udaan website instagram third-party">
+            <div class="about-hero">
+              <img src="../assets/udaan-logo.svg" alt="UDAAN Shield logo" width="52" height="52" />
+              <div>
+                <h3>UDAAN Shield <span id="about-version">v2.0.0</span></h3>
+                <p class="card-desc">Built by <strong>Anand</strong> · <strong>UDAAN</strong>. Free, open-source browser protection licensed under <strong>GNU GPL-3.0-only</strong>. Zero telemetry, zero accounts, zero paid APIs.</p>
+                <div class="btn-row">
+                  <a class="oa-btn secondary sm" href="https://udaan.live" target="_blank" rel="noopener noreferrer">udaan.live</a>
+                  <a class="oa-btn secondary sm" href="https://www.instagram.com/anand.qk/" target="_blank" rel="noopener noreferrer">Instagram (@anand.qk)</a>
+                </div>
+              </div>
+            </div>
+            <details class="mt-12">
+              <summary class="card-desc">Third-Party Data Licenses</summary>
+              <p class="card-desc mt-8">All extension source code is written by Anand for UDAAN. Compiled blocklist data incorporates open-source filter lists under their respective licenses — see <code>THIRD_PARTY_NOTICES.md</code> for full copyright and license notices.</p>
+            </details>
+          </div>
+
+          <div class="card searchable-item adv-only" data-search="roadmap modules phase features">
+            <h3>Module Roadmap (Advanced)</h3>
+            <p class="card-desc mb-12">Status of implemented and planned modules.</p>
+            <div id="modules-box" class="table-wrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

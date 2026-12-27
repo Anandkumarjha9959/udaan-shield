@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UDAAN Shield — Site Blocked</title>
+    <link rel="stylesheet" href="../styles/obsidian-aurora.css" />
+    <link rel="stylesheet" href="warning.css" />
+  </head>
+  <body>
+    <main class="warn-card">
+      <div class="warn-brand">
+        <img src="../assets/udaan-logo.svg" alt="" width="36" height="36" />
+        <span class="oa-pill danger">Blocked before loading</span>
+      </div>
+      <h1>This website may be unsafe</h1>
+      <p class="warn-subtitle">
+        UDAAN Shield detected a known phishing, scam, or malware address and stopped Chrome from opening it.
+      </p>
+
+      <div class="warn-meta" id="meta-box">
+        <div id="host-row">
+          <span class="meta-label">Website</span>
+          <strong id="blocked-host">—</strong>
+        </div>
+        <div>
+          <span class="meta-label">Matched source</span>
+          <strong id="blocked-source">—</strong>
+        </div>
+      </div>
+
+      <details class="warn-details">
+        <summary>View details</summary>
+        <p class="warn-note">
+          This site matched a verified open-source threat-intelligence list bundled locally inside UDAAN Shield.
+          Your browsing history stays strictly on your device, and Chrome Safe Browsing remains enabled.
+          Only continue if you completely trust this address.
+        </p>
+      </details>
+
+      <div class="warn-actions">
+        <button id="btn-back" class="oa-btn primary" type="button">Go back</button>
+        <button id="btn-allow" class="oa-btn danger" type="button">Continue anyway</button>
+      </div>
+      <p id="status" class="warn-status" role="status"></p>
+    </main>
+    <script type="module" src="warning.js"></script>
+  </body>
+</html>

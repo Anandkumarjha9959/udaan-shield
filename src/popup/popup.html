@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UDAAN Shield</title>
+    <link rel="stylesheet" href="../styles/obsidian-aurora.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="gp-header">
+      <div class="gp-brand">
+        <img src="../assets/udaan-logo.svg" alt="" width="24" height="24" />
+        <span class="gp-title">UDAAN Shield</span>
+      </div>
+      <div class="gp-hdr-actions">
+        <button id="btn-settings-icon" class="gp-icon-btn" type="button" title="Open Settings" aria-label="Open Settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Current website -->
+    <div class="gp-site">
+      <span class="gp-dot" id="gp-dot" aria-hidden="true"></span>
+      <span class="gp-host" id="site-host">Checking tab…</span>
+      <button id="btn-global-pill" class="gp-state-pill" type="button" aria-label="Toggle global protection">ON</button>
+    </div>
+
+    <div class="gp-alert" id="emergency-banner" hidden>
+      <span>Emergency Mode</span>
+      <button id="btn-restore-emergency" type="button">Restore</button>
+    </div>
+
+    <!-- Primary toggles -->
+    <section class="gp-card">
+      <div class="gp-row">
+        <span class="gp-label">Block ads on this site</span>
+        <label class="oa-switch" aria-label="Protect current website">
+          <input type="checkbox" id="input-site-protect" disabled />
+          <span class="oa-switch-track"></span>
+        </label>
+      </div>
+      <div class="gp-row">
+        <span class="gp-label">Block cookie banners</span>
+        <label class="oa-switch" aria-label="Block cookie banners">
+          <input type="checkbox" id="input-cookie-banners" />
+          <span class="oa-switch-track"></span>
+        </label>
+      </div>
+      <div class="gp-row">
+        <div class="gp-col">
+          <span class="gp-label">Adaptive Shield</span>
+          <span class="gp-sub" id="as-sub">Learns new ads locally</span>
+        </div>
+        <label class="oa-switch" aria-label="Toggle Adaptive Shield">
+          <input type="checkbox" id="input-adaptive-toggle" />
+          <span class="oa-switch-track"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Block / Restore element actions -->
+    <div class="gp-actions">
+      <button id="btn-pick-element" class="gp-btn" type="button">Block Element</button>
+      <button id="btn-restore-elements" class="gp-btn subtle" type="button">Restore Elements</button>
+    </div>
+
+    <!-- Verified stats -->
+    <section class="gp-stats" aria-label="Blocked items">
+      <div class="gp-stat">
+        <strong id="stat-page">—</strong>
+        <span>This page</span>
+      </div>
+      <div class="gp-stat-sep"></div>
+      <div class="gp-stat">
+        <strong id="stat-total">—</strong>
+        <span>Total blocked</span>
+      </div>
+    </section>
+
+    <!-- Compact YouTube row (shown when relevant or links directly to YouTube settings) -->
+    <section class="gp-card gp-yt" id="yt-card">
+      <div class="gp-row">
+        <div class="gp-col">
+          <span class="gp-label">YouTube AdBlock</span>
+          <span class="gp-sub" id="yt-sub">Live Sync &amp; shortcuts ready</span>
+        </div>
+        <label class="oa-switch" aria-label="Toggle YouTube AdBlock">
+          <input type="checkbox" id="input-yt-toggle" />
+          <span class="oa-switch-track"></span>
+        </label>
+      </div>
+      <button id="btn-open-yt" class="gp-link" type="button">YouTube &amp; Live settings ›</button>
+    </section>
+
+    <footer class="gp-footer">
+      <button id="btn-open-dashboard" class="gp-foot-link" type="button">Dashboard</button>
+      <a class="gp-foot-link" href="https://www.instagram.com/anand.qk/" target="_blank" rel="noopener noreferrer" title="Follow Anand on Instagram">Instagram</a>
+      <span class="gp-ver" id="version-label">v2.0.0</span>
+    </footer>
+
+    <p id="popup-error" class="gp-error" role="alert" hidden></p>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

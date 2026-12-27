@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="UDAAN Shield">
+  <defs>
+    <linearGradient id="udaanAurora" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#42E8D0"/>
+      <stop offset="100%" stop-color="#8B7CFF"/>
+    </linearGradient>
+    <linearGradient id="udaanCore" x1="64" y1="14" x2="64" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17243B"/>
+      <stop offset="100%" stop-color="#080D18"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 8L112 27.5V60C112 89.5 91.5 111.5 64 120C36.5 111.5 16 89.5 16 60V27.5L64 8Z" fill="url(#udaanAurora)"/>
+  <path d="M64 16L104 32.5V59.5C104 84.5 86.5 103.5 64 111C41.5 103.5 24 84.5 24 59.5V32.5L64 16Z" fill="url(#udaanCore)"/>
+  <path d="M64 36L92 63L82.5 72L64 53.5L45.5 72L36 63L64 36Z" fill="url(#udaanAurora)"/>
+  <path d="M64 63L83.5 82L76 89L64 77L52 89L44.5 82L64 63Z" fill="url(#udaanAurora)" fill-opacity="0.88"/>
+</svg>

@@ -1,0 +1,325 @@
+/* src/content/youtube-studio.css — UDAAN Shield 1.3 Native Player Button & Compact Popover */
+
+.udaan-ytp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: top;
+  position: relative;
+  height: 100%;
+  width: 44px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #fff;
+  opacity: 0.92;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.udaan-ytp-btn:hover {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.udaan-ytp-btn .udaan-live-dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3de0a7;
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.7);
+}
+
+.udaan-ytp-btn .udaan-live-dot.syncing {
+  background: #ffcc66;
+}
+
+.udaan-ytp-btn .udaan-live-dot[hidden] {
+  display: none !important;
+}
+
+/* Fallback floating pill if YouTube player controls bar is unavailable */
+#udaan-yt-fallback {
+  position: fixed;
+  top: 68px;
+  right: 16px;
+  z-index: 2147482900;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 13, 24, 0.9);
+  border: 1px solid rgba(66, 232, 208, 0.4);
+  color: #f5f8ff;
+  font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+#udaan-yt-fallback[hidden] {
+  display: none !important;
+}
+
+/* Compact Popover anchored cleanly above YouTube's bottom player bar */
+#udaan-yt-popover {
+  position: fixed;
+  right: 20px;
+  bottom: 72px;
+  z-index: 2147483000;
+  width: 304px;
+  max-height: min(74vh, 560px);
+  overflow-y: auto;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(11, 17, 30, 0.95);
+  border: 1px solid rgba(154, 169, 194, 0.24);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+  color: #f5f8ff;
+  font: 12.5px/1.38 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  display: grid;
+  gap: 10px;
+}
+
+#udaan-yt-popover[hidden] {
+  display: none !important;
+}
+
+#udaan-yt-popover * {
+  box-sizing: border-box;
+}
+
+.uyt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.uyt-brand {
+  font-size: 13.5px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #42e8d0, #8b7cff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.uyt-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(154, 169, 194, 0.2);
+  color: #cbd5e1;
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.uyt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.uyt-label {
+  color: #9aa9c2;
+  font-size: 12px;
+}
+
+.uyt-val {
+  color: #f5f8ff;
+  font-weight: 600;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.uyt-slider {
+  width: 100%;
+  accent-color: #42e8d0;
+  cursor: pointer;
+}
+
+.uyt-select {
+  background: #172238;
+  color: #f5f8ff;
+  border: 1px solid rgba(154, 169, 194, 0.26);
+  border-radius: 7px;
+  padding: 4px 7px;
+  font-size: 11.5px;
+}
+
+.uyt-btn-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.uyt-btn {
+  border: 1px solid rgba(154, 169, 194, 0.22);
+  background: #172238;
+  color: #f5f8ff;
+  border-radius: 7px;
+  padding: 6px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.uyt-btn:hover {
+  border-color: rgba(66, 232, 208, 0.5);
+}
+
+.uyt-btn.primary {
+  background: linear-gradient(135deg, #42e8d0, #8b7cff);
+  color: #06131c;
+  border-color: transparent;
+}
+
+.uyt-live-card {
+  padding: 10px 11px;
+  border-radius: 10px;
+  background: #111a2b;
+  border: 1px solid rgba(66, 232, 208, 0.28);
+  display: grid;
+  gap: 5px;
+}
+
+.uyt-live-card[hidden] {
+  display: none !important;
+}
+
+.uyt-live-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #42e8d0;
+}
+
+.uyt-divider {
+  padding-top: 8px;
+  border-top: 1px solid rgba(154, 169, 194, 0.14);
+  display: grid;
+  gap: 7px;
+}
+
+.uyt-details {
+  padding-top: 8px;
+  border-top: 1px solid rgba(154, 169, 194, 0.14);
+}
+
+.uyt-details summary {
+  cursor: pointer;
+  color: #9aa9c2;
+  font-size: 12px;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.uyt-details summary::after { content: "+"; color: #42e8d0; font-weight: 700; }
+.uyt-details[open] summary::after { content: "−"; }
+
+.uyt-adv-body {
+  display: grid;
+  gap: 7px;
+  padding-top: 8px;
+}
+
+.uyt-note {
+  margin: 0;
+  font-size: 10.5px;
+  color: #6f809d;
+  line-height: 1.35;
+}
+
+@media (max-width: 480px) {
+  #udaan-yt-popover {
+    right: 8px;
+    left: 8px;
+    width: auto;
+    bottom: 62px;
+  }
+}
+
+/* Temporary centered playback speed indicator inside YouTube player */
+.udaan-speed-osd {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  z-index: 2147483100;
+  pointer-events: none;
+  padding: 12px 22px;
+  border-radius: 14px;
+  background: rgba(8, 13, 24, 0.82);
+  border: 1px solid rgba(66, 232, 208, 0.35);
+  color: #f5f8ff;
+  font: 700 28px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.udaan-speed-osd.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.udaan-speed-osd[hidden] {
+  display: none !important;
+}
+
+/* Compact translucent glass livestream overlay (draggable, livestream-only) */
+.udaan-live-overlay {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2147483050;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  border-radius: 11px;
+  background: rgba(8, 13, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  color: #f5f8ff;
+  font: 600 11px/1.45 ui-monospace, "SF Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  cursor: move;
+  user-select: none;
+}
+
+.udaan-live-overlay[hidden] {
+  display: none !important;
+}
+
+.ulo-lines {
+  display: grid;
+  gap: 2px;
+}
+
+.ulo-hide {
+  border: none;
+  background: transparent;
+  color: rgba(245, 248, 255, 0.6);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.ulo-hide:hover {
+  color: #fff;
+}
