@@ -379,6 +379,8 @@ function renderState(res) {
   }
   $('ov-stat-downloads').textContent = String(stats?.downloadsChecked || 0);
   $('ov-stat-flagged').textContent = `${stats?.downloadsFlagged || 0} warning${(stats?.downloadsFlagged || 0) === 1 ? '' : 's'}`;
+  if ($('ys-stat-blocked')) $('ys-stat-blocked').textContent = Number(stats?.youtubeAdsBlocked || 0).toLocaleString();
+  if ($('ys-stat-skipped')) $('ys-stat-skipped').textContent = Number(stats?.youtubeAdsSkipped || 0).toLocaleString();
 
   renderHealth(health, settings);
   renderAllowlist(settings.allowlist || []);

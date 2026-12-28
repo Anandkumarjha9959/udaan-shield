@@ -1,5 +1,6 @@
-/* src/content/youtube-cosmetic.css — UDAAN Shield 1.2 (youtube.com ONLY) */
-/* Hides homepage, search, Shorts, companion, banner, and overlay ad containers. */
+/* src/content/youtube-cosmetic.css — UDAAN Shield 2.2.0 (youtube.com ONLY) */
+/* Pre-paint suppression for homepage, search, Shorts, companion, banner, and overlay ad containers. */
+/* Preserves <video>, controls, skip buttons (for fallback), captions, live chat, and organic videos. */
 
 ytd-ad-slot-renderer,
 ytd-in-feed-ad-layout-renderer,
@@ -14,12 +15,20 @@ ytd-companion-slot-renderer,
 ytd-mealbar-promo-renderer,
 ytd-popup-container tp-yt-paper-dialog:has(ytd-mealbar-promo-renderer),
 ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer),
+ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
+ytd-rich-section-renderer:has(ytd-banner-promo-renderer),
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
 ytd-search-pyv-renderer,
+ytm-promoted-sparkles-web-renderer,
+ytm-companion-ad-renderer,
 ad-slot-renderer,
 #player-ads,
 #masthead-ad,
+#offer-module,
 .ytp-ad-overlay-container,
 .ytp-ad-message-container,
+.ytp-ad-image-overlay,
+.ytp-ad-text-overlay,
 .ytd-merch-shelf-renderer,
 ytd-reel-video-renderer:has(ad-slot-renderer),
 ytd-reel-video-renderer:has(.badge-style-type-ad) {

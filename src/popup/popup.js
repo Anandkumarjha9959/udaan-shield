@@ -68,6 +68,17 @@ function render(state, adaptive) {
     umSub.textContent = 'Reduces ad-block detection';
   }
 
+  const ytSub = document.getElementById('yt-sub');
+  if (ytSub) {
+    const ytBlocked = Number(stats?.youtubeAdsBlocked) || 0;
+    const ytSkipped = Number(stats?.youtubeAdsSkipped) || 0;
+    if (ytBlocked > 0 || ytSkipped > 0) {
+      ytSub.textContent = `${ytBlocked.toLocaleString()} blocked · ${ytSkipped.toLocaleString()} skipped`;
+    } else {
+      ytSub.textContent = 'Block-first · Live Sync ready';
+    }
+  }
+
   if (currentHost) {
     const allowed = isHostAllowlisted(currentHost, settings.allowlist);
     siteHostEl.textContent = currentHost;

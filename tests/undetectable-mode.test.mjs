@@ -20,14 +20,14 @@ import { DEFAULT_SETTINGS, EXTENSION_VERSION } from '../src/shared/constants.js'
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-test('version is bumped cleanly to 2.1.0 across manifest, package.json, constants, and popup', () => {
+test('version is bumped cleanly to 2.2.0 across manifest, package.json, constants, and popup', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'manifest.json'), 'utf8'));
   const popup = fs.readFileSync(path.join(ROOT, 'src', 'popup', 'popup.html'), 'utf8');
-  assert.equal(EXTENSION_VERSION, '2.1.0');
-  assert.equal(pkg.version, '2.1.0');
-  assert.equal(manifest.version, '2.1.0');
-  assert.ok(popup.includes('v2.1.0'));
+  assert.equal(EXTENSION_VERSION, '2.2.0');
+  assert.equal(pkg.version, '2.2.0');
+  assert.equal(manifest.version, '2.2.0');
+  assert.ok(popup.includes('v2.2.0'));
 });
 
 test('isUndetectableActiveForHost respects global toggle, pause, allowlist, relaxation, and per-site overrides', () => {

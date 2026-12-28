@@ -34,8 +34,16 @@ function buildDesiredScripts(settings) {
     }
   };
 
+  const ytAllowExcluded = Array.isArray(settings.allowlist)
+    ? settings.allowlist
+        .map((h) => String(h).toLowerCase())
+        .filter((h) => h === 'youtube.com' || h.endsWith('.youtube.com'))
+        .flatMap((h) => [`*://${h}/*`, `*://*.${h}/*`])
+        .sort()
+    : [];
+
   if (settings.youtubeEnabled !== false) {
-    put({
+    const ytMainSpec = {
       id: 'udaan-yt-main',
       matches: ['*://*.youtube.com/*'],
       js: ['content/youtube-main.js'],
@@ -43,13 +51,16 @@ function buildDesiredScripts(settings) {
       world: 'MAIN',
       allFrames: false,
       persistAcrossSessions: true,
-    });
+    };
+    if (ytAllowExcluded.length > 0) ytMainSpec.excludeMatches = [...new Set(ytAllowExcluded)];
+    put(ytMainSpec);
+
     put({
       id: 'udaan-yt-isolated',
       matches: ['*://*.youtube.com/*'],
       css: ['content/youtube-cosmetic.css'],
       js: ['content/youtube-isolated.js'],
-      runAt: 'document_idle',
+      runAt: 'document_start',
       world: 'ISOLATED',
       allFrames: false,
       persistAcrossSessions: true,

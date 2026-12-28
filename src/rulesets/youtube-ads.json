@@ -1,0 +1,155 @@
+[
+  {
+    "id": 1,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/pagead/", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 2,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube-nocookie.com/pagead/", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 3,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/youtubei/v1/player/ad_break", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 4,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/get_midroll_info", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 5,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/api/stats/ads", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 6,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube-nocookie.com/api/stats/ads", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 7,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/api/stats/atr", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 8,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/ptracking", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 9,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube-nocookie.com/ptracking", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 10,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/pcs/activeview", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 11,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/get_video_info?*adunit", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 12,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||youtube.com/api/stats/qoe?*&adcontext=", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 13,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||ads.youtube.com^", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 14,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": { "urlFilter": "||ad.youtube.com^", "isUrlFilterCaseSensitive": false }
+  },
+  {
+    "id": 15,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googlevideo.com/videoplayback?oad=",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googlevideo.com/videoplayback?*&oad=",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googlevideo.com/videoplayback?adformat=",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||googlevideo.com/videoplayback?*&adformat=",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "pagead2.googlesyndication.com",
+        "tpc.googlesyndication.com",
+        "googleads.g.doubleclick.net",
+        "ad.doubleclick.net",
+        "pubads.g.doubleclick.net",
+        "securepubads.g.doubleclick.net",
+        "googleadservices.com",
+        "imasdk.googleapis.com",
+        "s0.2mdn.net"
+      ],
+      "initiatorDomains": ["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 10,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "||static.doubleclick.net/instream/ad_status.js",
+      "isUrlFilterCaseSensitive": false,
+      "initiatorDomains": ["youtube.com", "m.youtube.com", "music.youtube.com", "youtube-nocookie.com"]
+    }
+  }
+]

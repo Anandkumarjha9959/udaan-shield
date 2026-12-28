@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.0] — 2026-12-28
+
+Block-first YouTube Ad-Blocking Engine upgrade from **v2.1.0**, preserving all existing features, Undetectable Mode, Adaptive Shield, Cyber Defence, Live Sync Studio, Dashboard, Instagram link (`@anand.qk`), and original branding.
+
+### Root Causes Fixed
+- **Missed SSR globals:** `ytInitialPlayerResponse` and `ytInitialData` are embedded as inline JS object literals, bypassing `fetch()` and `JSON.parse()` so initial pre-roll/mid-roll ads loaded into the player and triggered fast-forwarding.
+- **Missed XHR & InnerTube endpoints:** Added pre-request short-circuiting for `/youtubei/v1/player/ad_break` & `/get_midroll_info` and JSON filtering across `player`, `next`, `browse`, `search`, and Shorts `reel_watch_sequence`/`reel_item_watch` in both `fetch()` and `XMLHttpRequest`.
+- **Late cosmetic/bridge injection:** Moved `udaan-yt-isolated` from `document_idle` to `document_start` to prevent ad flashes and catch SSR blocked-ad events immediately.
+- **No dedicated YouTube DNR ruleset:** Added `youtube_ads` (`src/rulesets/youtube-ads.json`, `20` surgical rules) gated strictly by `settings.youtubeEnabled`, with zero false positives on `player`, `timedtext`, `download=`/`preload=`, playlists, Shorts, or live streams.
+- **Conflated stats & missing playbackRate restore:** Separated `youtubeAdsBlocked` (prevented before playback) from `youtubeAdsSkipped` (fallback only) in `constants.js`, `service-worker.js`, popup `#yt-sub`, and Dashboard YouTube Studio. Fixed fallback to save and restore both `video.muted` and `video.playbackRate`.
+
+### Tests
+- `npm run check`: **59 / 59 PASS** (including 8 new tests in `tests/youtube-block-first.test.mjs`).
+- `node tests/youtube-block-first-e2e.mjs`: **27 / 27 PASS** in real Google Chrome 158.
+- `node tests/undetectable-e2e.mjs`: **44 / 44 PASS** in real Google Chrome 158 (zero regressions).
+
 ## [2.1.0] — 2026-12-28
 
 Clean upgrade from **v2.0.0** (preserving all existing user settings, Adaptive Shield, Cyber Defence, YouTube AdBlock, Live Sync, Dashboard, Instagram link, and original branding).

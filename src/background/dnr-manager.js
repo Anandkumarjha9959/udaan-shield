@@ -52,8 +52,14 @@ export async function syncStaticRulesets(settings) {
   const active = settings.enabled && !isPaused;
 
   for (const id of Object.values(RULESET_IDS)) {
-    if (active && settings.rulesets?.[id] === true) enableRulesetIds.push(id);
-    else disableRulesetIds.push(id);
+    if (id === RULESET_IDS.YOUTUBE_ADS) {
+      if (active && settings.youtubeEnabled !== false) enableRulesetIds.push(id);
+      else disableRulesetIds.push(id);
+    } else if (active && settings.rulesets?.[id] === true) {
+      enableRulesetIds.push(id);
+    } else {
+      disableRulesetIds.push(id);
+    }
   }
 
   await chrome.declarativeNetRequest.updateEnabledRulesets({

@@ -374,7 +374,8 @@ test('service worker handles install/onboarding, v2->v3 migration, Fix This Webs
   assert.equal(paused.ok, true);
   assert.equal(mock.getEnabledRulesets().length, 0);
   await Promise.all(mock.listeners.onAlarm.map((fn) => fn({ name: 'udaan_pause_expire' })));
-  assert.equal(mock.getEnabledRulesets().length, 6);
+  assert.equal(mock.getEnabledRulesets().length, 7);
+  assert.ok(mock.getEnabledRulesets().includes('youtube_ads'));
 
   // 10. Download Guardian calls suggest() once and cancels double extension when enabled
   await mock.sendMessage({
@@ -400,7 +401,17 @@ test('service worker handles install/onboarding, v2->v3 migration, Fix This Webs
       fn({ rule: { rulesetId: 'easylist', ruleId: 1 }, request: { url: 'https://secret-url.test/never-store' } })
     )
   );
+  await Promise.all(
+    mock.listeners.onRuleMatchedDebug.map((fn) =>
+      fn({ rule: { rulesetId: 'youtube_ads', ruleId: 3 }, request: { url: 'https://www.youtube.com/youtubei/v1/player/ad_break' } })
+    )
+  );
+  await mock.sendMessage({ type: 'REPORT_YT_BLOCKED', count: 4 });
+  await mock.sendMessage({ type: 'REPORT_YT_SKIP' });
   const finalState = await mock.sendMessage({ type: 'GET_STATE' });
   assert.equal(finalState.stats.byRuleset.easylist, 1);
+  assert.equal(finalState.stats.byRuleset.youtube_ads, 1);
+  assert.equal(finalState.stats.youtubeAdsBlocked, 5);
+  assert.equal(finalState.stats.youtubeAdsSkipped, 1);
   assert.equal(JSON.stringify(mock.localStore).includes('secret-url.test'), false);
 });

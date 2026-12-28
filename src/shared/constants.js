@@ -1,7 +1,7 @@
-// src/shared/constants.js — UDAAN Shield 2.1.0 (Undetectable Mode)
+// src/shared/constants.js — UDAAN Shield 2.2.0 (Block-First YouTube AdBlock)
 import { DEFAULT_YOUTUBE_STUDIO } from './youtube-studio-defaults.js';
 
-export const EXTENSION_VERSION = '2.1.0';
+export const EXTENSION_VERSION = '2.2.0';
 export const SCHEMA_VERSION = 5;
 
 export const RULESET_IDS = Object.freeze({
@@ -13,6 +13,7 @@ export const RULESET_IDS = Object.freeze({
   COOKIE_BANNERS: 'cookie_banners',
   TRACKING_PARAMS: 'tracking_params',
   THREATS: 'threats',
+  YOUTUBE_ADS: 'youtube_ads',
 });
 
 export const PROFILE_IDS = Object.freeze({
@@ -189,11 +190,13 @@ export const DEFAULT_STATS = Object.freeze({
     cookie_banners: 0,
     tracking_params: 0,
     threats: 0,
+    youtube_ads: 0,
     custom: 0,
   },
   downloadsChecked: 0,
   downloadsFlagged: 0,
   downloadsCancelled: 0,
+  youtubeAdsBlocked: 0,
   youtubeAdsSkipped: 0,
   lastUpdated: null,
 });
@@ -224,6 +227,7 @@ export const MESSAGE_TYPES = Object.freeze({
   REMOVE_CUSTOM_COSMETIC: 'REMOVE_CUSTOM_COSMETIC',
   START_ELEMENT_PICKER: 'START_ELEMENT_PICKER',
   RUN_FILTER_UPDATE: 'RUN_FILTER_UPDATE',
+  REPORT_YT_BLOCKED: 'REPORT_YT_BLOCKED',
   REPORT_YT_SKIP: 'REPORT_YT_SKIP',
   GET_DIAGNOSTICS: 'GET_DIAGNOSTICS',
   GET_HEALTH: 'GET_HEALTH',

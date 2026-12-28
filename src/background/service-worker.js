@@ -292,6 +292,9 @@ if (chrome.declarativeNetRequest.onRuleMatchedDebug) {
       stats.totalMatched = (stats.totalMatched || 0) + 1;
       stats.byRuleset = { ...DEFAULT_STATS.byRuleset, ...(stats.byRuleset || {}) };
       stats.byRuleset[bucket] = (stats.byRuleset[bucket] || 0) + 1;
+      if (bucket === RULESET_IDS.YOUTUBE_ADS) {
+        stats.youtubeAdsBlocked = (stats.youtubeAdsBlocked || 0) + 1;
+      }
       stats.lastUpdated = new Date().toISOString();
       await chrome.storage.local.set({ stats });
     } catch {
@@ -880,13 +883,23 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           return { ...result, settings };
         }
 
+        case MESSAGE_TYPES.REPORT_YT_BLOCKED: {
+          const inc = Math.max(1, Math.min(50, Math.floor(Number(msg.count) || 1)));
+          const data = await chrome.storage.local.get('stats');
+          const stats = data.stats && typeof data.stats === 'object' ? data.stats : structuredClone(DEFAULT_STATS);
+          stats.youtubeAdsBlocked = (stats.youtubeAdsBlocked || 0) + inc;
+          stats.lastUpdated = new Date().toISOString();
+          await chrome.storage.local.set({ stats });
+          return { ok: true, youtubeAdsBlocked: stats.youtubeAdsBlocked };
+        }
+
         case MESSAGE_TYPES.REPORT_YT_SKIP: {
           const data = await chrome.storage.local.get('stats');
           const stats = data.stats && typeof data.stats === 'object' ? data.stats : structuredClone(DEFAULT_STATS);
           stats.youtubeAdsSkipped = (stats.youtubeAdsSkipped || 0) + 1;
           stats.lastUpdated = new Date().toISOString();
           await chrome.storage.local.set({ stats });
-          return { ok: true };
+          return { ok: true, youtubeAdsSkipped: stats.youtubeAdsSkipped };
         }
 
         case MESSAGE_TYPES.GET_DIAGNOSTICS: {

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "UDAAN Shield",
   "short_name": "UDAAN Shield",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "author": "Anand",
   "homepage_url": "https://udaan.live",
   "description": "Private, local-first browser protection with Adaptive Shield, Undetectable Mode, Cyber Defence, Download Guardian Pro, and YouTube Studio.",
@@ -62,7 +62,8 @@
       { "id": "annoyances_popups", "enabled": false, "path": "rulesets/annoyances-popups.json" },
       { "id": "cookie_banners", "enabled": false, "path": "rulesets/cookie-banners.json" },
       { "id": "tracking_params", "enabled": true, "path": "rulesets/tracking-params.json" },
-      { "id": "threats", "enabled": true, "path": "rulesets/threats.json" }
+      { "id": "threats", "enabled": true, "path": "rulesets/threats.json" },
+      { "id": "youtube_ads", "enabled": true, "path": "rulesets/youtube-ads.json" }
     ]
   },
   "web_accessible_resources": [

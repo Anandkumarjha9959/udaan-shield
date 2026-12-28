@@ -343,7 +343,7 @@ try {
   // Verify popup renders cleanly and capture screenshot
   const popup = await capturePopupScreenshot(bws, dport, extId);
   results.popup = popup.info;
-  assertCheck('popup version is v2.1.0', popup.info.version === 'v2.1.0', popup.info.version);
+  assertCheck('popup version is v2.2.0', popup.info.version === 'v2.2.0', popup.info.version);
   assertCheck('popup Undetectable Mode label exact', popup.info.umLabel === 'Undetectable Mode', popup.info.umLabel);
   assertCheck('popup Undetectable Mode subtitle exact', popup.info.umSub === 'Reduces ad-block detection', popup.info.umSub);
   assertCheck('popup Undetectable Mode checked by default', popup.info.umChecked === true);
