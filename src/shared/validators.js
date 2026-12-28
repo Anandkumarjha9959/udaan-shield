@@ -421,6 +421,20 @@ export function validateBackupSettings(raw) {
     next.customRulesText = src.customRulesText;
   }
 
+  if (src.undetectableMode && typeof src.undetectableMode === 'object' && !Array.isArray(src.undetectableMode)) {
+    if (typeof src.undetectableMode.enabled === 'boolean') {
+      next.undetectableMode.enabled = src.undetectableMode.enabled;
+    }
+    if (src.undetectableMode.siteModes && typeof src.undetectableMode.siteModes === 'object' && !Array.isArray(src.undetectableMode.siteModes)) {
+      const cleanSites = {};
+      for (const [rawHost, val] of Object.entries(src.undetectableMode.siteModes).slice(0, 500)) {
+        const h = normalizeHostname(rawHost);
+        if (h && typeof val === 'boolean') cleanSites[h] = val;
+      }
+      next.undetectableMode.siteModes = cleanSites;
+    }
+  }
+
   return { ok: true, settings: next };
 }
 

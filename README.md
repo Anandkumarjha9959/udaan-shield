@@ -1,4 +1,4 @@
-# UDAAN Shield 2.0.0
+# UDAAN Shield 2.1.0
 
 A free, lightweight, local-first Chrome Manifest V3 browser protection extension built by **Anand** (**UDAAN**).
 
@@ -9,7 +9,13 @@ A free, lightweight, local-first Chrome Manifest V3 browser protection extension
 
 ## Highlights
 
-- **Compact Frosted-Glass Popup (`336 px`):** Website toggle, cookie banner toggle, **Block Element** / **Restore**, verified page/total counts, **Adaptive Shield** toggle, and compact YouTube AdBlock controls.
+- **Compact Frosted-Glass Popup (`336 px`):** Website toggle, cookie banner toggle, **Adaptive Shield** toggle, **Undetectable Mode** toggle, **Block Element** / **Restore**, verified page/total counts, and compact YouTube AdBlock controls.
+- **Undetectable Mode (`v2.1.0`):** Original, lightweight anti-adblock compatibility layer with global & per-website controls:
+  - Restores measurable geometry strictly on empty/decoy bait elements while keeping real ads hidden.
+  - Injects cosmetic stylesheets via `chrome.scripting.insertCSS` when active so no `chrome-extension://` `<link>` or `document.styleSheets` entry leaks into page DOM.
+  - Provides minimal, writable, configurable inert stubs (`canRunAds`, `isAdBlockActive`, `google_ad_status`, `adsbygoogle`, `googletag`) and a narrow `fetch()` fallback solely for known ad-probe script URLs (relative and absolute).
+  - Dismisses high-confidence anti-adblock warning overlays and YouTube ad-blocker enforcement dialogs while **strictly preserving** authentication, login, payment, checkout, CAPTCHA, cookie consent, and paywall/subscription dialogs.
+  - Restores exact original behavior when disabled globally or per-site. Note: no client-side system can guarantee 100% undetectability against every server-side or continuously evolving detector.
 - **Fast Ad & Tracker Blocking:** `18,260` compiled static DNR rules (`14,567 / 30,000` guaranteed enabled in Recommended, `0` regex rules), covering up to `405,736` domains across `Recommended`, `Stronger protection`, and `Maximum privacy` profiles.
 - **Adaptive Shield (Local Incremental Learning):** Online L2-decayed weighted classifier learning strictly on-device from corroborated structural signals and user feedback — with shadow evaluation, TTL expiry, Undo, and full Reset.
 - **Cyber Defence:** Download Guardian Pro (`allow`/`warn`/`interrupt` metadata heuristics), Scam & Phishing Shield, Redirect Shield (preserves OAuth/checkout), Fake Download Button detector, Link Inspector (right-click local safety check & link cleaner), Permission Guardian, WebRTC IP exposure control, Privacy Cleaner, and Emergency Protection Mode.
@@ -19,7 +25,8 @@ A free, lightweight, local-first Chrome Manifest V3 browser protection extension
 
 | Command | Action |
 | :--- | :--- |
-| `npm run check` | Build `dist/`, validate MV3 rules/permissions, and run all `44` automated tests |
+| `npm run check` | Build `dist/`, validate MV3 rules/permissions, and run all `51` automated tests |
+| `node tests/undetectable-e2e.mjs` | Run real Chrome E2E verification (`44` checks: ON/OFF/per-site/popup/restart/perf) |
 | `node scripts/package-cws.mjs` | Build production CWS package (`build/cws-prod/`) and ZIP |
 | `node scripts/assemble-final-upload.mjs` | Assemble and validate `FINAL_CHROME_STORE_UPLOAD/` |
 
