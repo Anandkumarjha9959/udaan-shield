@@ -17,6 +17,7 @@ const RELEASE = path.join(ROOT, 'release');
 function copyDir(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.name === '_metadata') continue;
     const s = path.join(src, entry.name);
     const d = path.join(dest, entry.name);
     if (entry.isDirectory()) copyDir(s, d);
@@ -38,12 +39,16 @@ const zipName = `udaan-shield-${manifest.version}-rc-cws.zip`;
 const zipPath = path.join(RELEASE, zipName);
 if (fs.existsSync(zipPath)) fs.rmSync(zipPath, { force: true });
 
-// Use PowerShell Compress-Archive on Windows (no extra npm dependency)
-execFileSync('powershell', [
-  '-NoProfile',
-  '-Command',
-  `Compress-Archive -Path '${PROD}\\*' -DestinationPath '${zipPath}' -Force`,
-]);
+// Cross-platform ZIP creation (zero extra npm dependency)
+if (process.platform === 'win32') {
+  execFileSync('powershell', [
+    '-NoProfile',
+    '-Command',
+    `Compress-Archive -Path '${PROD}\\*' -DestinationPath '${zipPath}' -Force`,
+  ]);
+} else {
+  execFileSync('zip', ['-r', '-q', zipPath, '.'], { cwd: PROD });
+}
 
 const sizeMB = (fs.statSync(zipPath).size / (1024 * 1024)).toFixed(2);
 console.log(`[package-cws] Production bundle: build/cws-prod/ (declarativeNetRequestFeedback removed)`);

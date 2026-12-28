@@ -87,6 +87,12 @@ test('popup stays in 320–350px compact target width and exposes accessible con
   assert.ok(html.includes('aria-label="Protect current website"'));
   assert.ok(html.includes('aria-label="Block cookie banners"'));
   assert.ok(html.includes('aria-label="Toggle Adaptive Shield"'));
+  assert.ok(html.includes('aria-label="Toggle Undetectable Mode"'));
+  assert.ok(html.includes('Undetectable Mode'));
+  assert.ok(html.includes('Reduces ad-block detection'));
+  const adaptiveIdx = html.indexOf('input-adaptive-toggle');
+  const umIdx = html.indexOf('input-undetectable-toggle');
+  assert.ok(adaptiveIdx > 0 && umIdx > adaptiveIdx, 'Undetectable Mode toggle must appear immediately below Adaptive Shield');
   assert.ok(html.includes('id="btn-pick-element"'), 'Missing Block Element button');
   assert.ok(html.includes('id="btn-restore-elements"'), 'Missing Restore Elements button');
   assert.ok(html.includes('aria-label="Open Settings"'));

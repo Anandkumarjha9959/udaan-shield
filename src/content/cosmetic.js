@@ -56,6 +56,22 @@
     }
   }
 
+  function isUndetectableActive(settings, host) {
+    if (!settings || settings.enabled === false || (settings.pausedUntil && settings.pausedUntil > Date.now())) return false;
+    if (isAllowlisted(host, settings.allowlist) || settings.siteRelaxed?.[host]?.undetectable === true) return false;
+    const siteModes = settings.undetectableMode?.siteModes;
+    if (siteModes && typeof siteModes === 'object') {
+      const parts = host.split('.').filter(Boolean);
+      for (let i = 0; i < parts.length; i++) {
+        const candidate = parts.slice(i).join('.');
+        if (Object.prototype.hasOwnProperty.call(siteModes, candidate) && typeof siteModes[candidate] === 'boolean') {
+          return siteModes[candidate];
+        }
+      }
+    }
+    return settings.undetectableMode?.enabled === true;
+  }
+
   async function apply() {
     const host = location.hostname.toLowerCase();
     if (!host) return;
@@ -73,9 +89,13 @@
       }
     }
 
+    const stealthCss = isUndetectableActive(settings, host);
+    const stealthFiles = [];
+
     // 1. Generic Core CSS (O(1) #id/.class selectors)
     if (!settings || settings.genericCosmeticEnabled !== false) {
-      ensureCssLink(LINK_CORE, 'rulesets/cosmetic/generic-core.css');
+      if (stealthCss) stealthFiles.push('rulesets/cosmetic/generic-core.css');
+      else ensureCssLink(LINK_CORE, 'rulesets/cosmetic/generic-core.css');
     }
 
     // 2. Generic Extended CSS (Strict/Maximum profiles only)
@@ -83,7 +103,10 @@
     const wantExt =
       !relaxed.extendedCosmetic &&
       (siteProfile === 'strict' || siteProfile === 'maximum' || (!siteProfile && settings?.extendedCosmeticEnabled));
-    if (wantExt) ensureCssLink(LINK_EXT, 'rulesets/cosmetic/generic-extended.css');
+    if (wantExt) {
+      if (stealthCss) stealthFiles.push('rulesets/cosmetic/generic-extended.css');
+      else ensureCssLink(LINK_EXT, 'rulesets/cosmetic/generic-extended.css');
+    }
 
     // 3. Site-specific FNV-1a shards
     const domains = candidateDomains(host);
@@ -106,6 +129,43 @@
       })
     );
 
+    // 4. User custom cosmetic rules (from Element Picker or Websites settings)
+    const customRules = Array.isArray(settings?.customCosmeticRules)
+      ? settings.customCosmeticRules.filter((r) => r && (host === r.host || host.endsWith('.' + r.host)))
+      : [];
+
+    if (stealthCss) {
+      // Remove any DOM-visible cosmetic tags if previously injected
+      removeAll();
+      const extraCss = [];
+      if (selectors.size > 0) extraCss.push(`${[...selectors].join(',')}{display:none!important}`);
+      if (customRules.length > 0) extraCss.push(`${customRules.map((r) => r.selector).join(',')}{display:none!important}`);
+      try {
+        await chrome.runtime.sendMessage({
+          type: 'APPLY_STEALTH_COSMETIC_CSS',
+          files: stealthFiles,
+          css: extraCss.join('\n'),
+        });
+      } catch {
+        // Fallback safely: if browser-level insertCSS is unavailable, inject normally
+        if (stealthFiles.includes('rulesets/cosmetic/generic-core.css')) ensureCssLink(LINK_CORE, 'rulesets/cosmetic/generic-core.css');
+        if (stealthFiles.includes('rulesets/cosmetic/generic-extended.css')) ensureCssLink(LINK_EXT, 'rulesets/cosmetic/generic-extended.css');
+        if (selectors.size > 0) {
+          const el = document.createElement('style');
+          el.id = STYLE_SPECIFIC;
+          el.textContent = `${[...selectors].join(',')}{display:none!important}`;
+          attach(el);
+        }
+        if (customRules.length > 0) {
+          const el = document.createElement('style');
+          el.id = STYLE_CUSTOM;
+          el.textContent = `${customRules.map((r) => r.selector).join(',')}{display:none!important}`;
+          attach(el);
+        }
+      }
+      return;
+    }
+
     if (selectors.size > 0) {
       let el = document.getElementById(STYLE_SPECIFIC);
       if (!el) {
@@ -116,10 +176,6 @@
       el.textContent = `${[...selectors].join(',')}{display:none!important}`;
     }
 
-    // 4. User custom cosmetic rules (from Element Picker or Websites settings)
-    const customRules = Array.isArray(settings?.customCosmeticRules)
-      ? settings.customCosmeticRules.filter((r) => r && (host === r.host || host.endsWith('.' + r.host)))
-      : [];
     if (customRules.length > 0) {
       let el = document.getElementById(STYLE_CUSTOM);
       if (!el) {

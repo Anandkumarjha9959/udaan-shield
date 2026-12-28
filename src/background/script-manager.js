@@ -19,6 +19,8 @@ const KNOWN_MANAGED_IDS = Object.freeze([
   'udaan-fake-dl',
   'udaan-risk-banner',
   'udaan-adaptive-detector',
+  'udaan-um-main',
+  'udaan-um-isolated',
 ]);
 
 function buildDesiredScripts(settings) {
@@ -128,6 +130,53 @@ function buildDesiredScripts(settings) {
     });
   }
 
+  const umGlobalOn = settings.undetectableMode?.enabled === true;
+  const umSiteModes = settings.undetectableMode?.siteModes && typeof settings.undetectableMode.siteModes === 'object'
+    ? settings.undetectableMode.siteModes
+    : {};
+  const umEnabledHosts = Object.entries(umSiteModes).filter(([, v]) => v === true).map(([h]) => h.toLowerCase()).sort();
+  const umDisabledHosts = Object.entries(umSiteModes).filter(([, v]) => v === false).map(([h]) => h.toLowerCase()).sort();
+  const toMatchPatterns = (hosts) => {
+    const out = [];
+    for (const h of hosts) {
+      out.push(`*://${h}/*`);
+      if (h !== 'localhost' && !/^\d{1,3}(?:\.\d{1,3}){3}$/.test(h)) {
+        out.push(`*://*.${h}/*`);
+      }
+    }
+    return [...new Set(out)].sort();
+  };
+
+  if (umGlobalOn || umEnabledHosts.length > 0) {
+    const mainMatches = umGlobalOn ? ['http://*/*', 'https://*/*'] : toMatchPatterns(umEnabledHosts);
+    const excludeHosts = [...new Set([
+      ...(umGlobalOn ? umDisabledHosts : []),
+      ...(Array.isArray(settings.allowlist) ? settings.allowlist.map((h) => String(h).toLowerCase()) : []),
+    ])].sort();
+    const mainSpec = {
+      id: 'udaan-um-main',
+      matches: mainMatches,
+      js: ['content/undetectable-main.js'],
+      runAt: 'document_start',
+      world: 'MAIN',
+      allFrames: false,
+      persistAcrossSessions: true,
+    };
+    const mainExcludes = toMatchPatterns(excludeHosts);
+    if (mainExcludes.length > 0) mainSpec.excludeMatches = mainExcludes;
+    put(mainSpec);
+
+    put({
+      id: 'udaan-um-isolated',
+      matches: ['http://*/*', 'https://*/*'],
+      js: ['content/undetectable-isolated.js'],
+      runAt: 'document_start',
+      world: 'ISOLATED',
+      allFrames: false,
+      persistAcrossSessions: true,
+    });
+  }
+
   return [...desiredById.values()];
 }
 
@@ -143,6 +192,7 @@ function scriptsEqual(existing, next) {
     Boolean(existing.allFrames) === Boolean(next.allFrames) &&
     Boolean(existing.persistAcrossSessions ?? true) === Boolean(next.persistAcrossSessions ?? true) &&
     sortedJson(existing.matches) === sortedJson(next.matches) &&
+    sortedJson(existing.excludeMatches) === sortedJson(next.excludeMatches) &&
     sortedJson(existing.js) === sortedJson(next.js) &&
     sortedJson(existing.css) === sortedJson(next.css)
   );

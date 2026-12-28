@@ -1,7 +1,7 @@
-// src/shared/constants.js — UDAAN Shield 1.3 (Smart Experience Update)
+// src/shared/constants.js — UDAAN Shield 2.1.0 (Undetectable Mode)
 import { DEFAULT_YOUTUBE_STUDIO } from './youtube-studio-defaults.js';
 
-export const EXTENSION_VERSION = '2.0.0';
+export const EXTENSION_VERSION = '2.1.0';
 export const SCHEMA_VERSION = 5;
 
 export const RULESET_IDS = Object.freeze({
@@ -165,6 +165,10 @@ export const DEFAULT_SETTINGS = Object.freeze({
     autoApplyHighConfidence: true,
     pausedUntil: 0,
   },
+  undetectableMode: {
+    enabled: true,
+    siteModes: {},
+  },
   showBadgeCount: true,
   allowlist: [],
   customRulesText: '',
@@ -244,6 +248,8 @@ export const MESSAGE_TYPES = Object.freeze({
   ADAPTIVE_TOGGLE_SITE: 'ADAPTIVE_TOGGLE_SITE',
   ADAPTIVE_PROMOTE_CANDIDATE: 'ADAPTIVE_PROMOTE_CANDIDATE',
   ADAPTIVE_RESET: 'ADAPTIVE_RESET',
+  SET_UNDETECTABLE_SITE: 'SET_UNDETECTABLE_SITE',
+  APPLY_STEALTH_COSMETIC_CSS: 'APPLY_STEALTH_COSMETIC_CSS',
   CLEAR_DOWNLOAD_LOG: 'CLEAR_DOWNLOAD_LOG',
   EXPORT_BACKUP: 'EXPORT_BACKUP',
   IMPORT_BACKUP: 'IMPORT_BACKUP',

@@ -10,6 +10,8 @@ const siteProtectToggle = document.getElementById('input-site-protect');
 const cookieToggle = document.getElementById('input-cookie-banners');
 const adaptiveToggle = document.getElementById('input-adaptive-toggle');
 const asSub = document.getElementById('as-sub');
+const undetectableToggle = document.getElementById('input-undetectable-toggle');
+const umSub = document.getElementById('um-sub');
 const ytToggle = document.getElementById('input-yt-toggle');
 const ytCard = document.getElementById('yt-card');
 const btnPick = document.getElementById('btn-pick-element');
@@ -53,10 +55,18 @@ function render(state, adaptive) {
 
   cookieToggle.checked = Boolean(settings.rulesets?.cookie_banners);
   adaptiveToggle.checked = settings.adaptiveShield?.enabled !== false;
+  undetectableToggle.checked = settings.undetectableMode?.enabled === true;
   ytToggle.checked = settings.youtubeEnabled !== false;
 
   const learnedCount = Array.isArray(adaptive?.learnedRules) ? adaptive.learnedRules.length : 0;
   asSub.textContent = learnedCount > 0 ? `${learnedCount} learned rule${learnedCount === 1 ? '' : 's'}` : 'Learns new ads locally';
+
+  if (currentHost && settings.undetectableMode?.siteModes && Object.prototype.hasOwnProperty.call(settings.undetectableMode.siteModes, currentHost)) {
+    const siteVal = settings.undetectableMode.siteModes[currentHost];
+    umSub.textContent = siteVal ? 'On for this site' : 'Off for this site';
+  } else {
+    umSub.textContent = 'Reduces ad-block detection';
+  }
 
   if (currentHost) {
     const allowed = isHostAllowlisted(currentHost, settings.allowlist);
@@ -134,6 +144,14 @@ adaptiveToggle.addEventListener('change', async () => {
   await chrome.runtime.sendMessage({
     type: MESSAGE_TYPES.SET_SETTINGS_PATCH,
     patch: { adaptiveShield: { enabled: adaptiveToggle.checked } },
+  });
+  refresh();
+});
+
+undetectableToggle.addEventListener('change', async () => {
+  await chrome.runtime.sendMessage({
+    type: MESSAGE_TYPES.SET_SETTINGS_PATCH,
+    patch: { undetectableMode: { enabled: undetectableToggle.checked } },
   });
   refresh();
 });

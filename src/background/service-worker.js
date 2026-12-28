@@ -89,6 +89,18 @@ function healSettings(raw) {
       ...structuredClone(DEFAULT_SETTINGS.adaptiveShield),
       ...(raw.adaptiveShield || {}),
     },
+    undetectableMode: {
+      enabled: typeof raw.undetectableMode?.enabled === 'boolean'
+        ? raw.undetectableMode.enabled
+        : DEFAULT_SETTINGS.undetectableMode.enabled,
+      siteModes: raw.undetectableMode?.siteModes && typeof raw.undetectableMode.siteModes === 'object' && !Array.isArray(raw.undetectableMode.siteModes)
+        ? Object.fromEntries(
+            Object.entries(raw.undetectableMode.siteModes)
+              .map(([h, v]) => [normalizeHostname(h), v])
+              .filter(([h, v]) => Boolean(h) && typeof v === 'boolean')
+          )
+        : {},
+    },
     sponsorBlock: {
       mode: ['disabled', 'manual', 'auto'].includes(raw.sponsorBlock?.mode) ? raw.sponsorBlock.mode : 'disabled',
       categories: Array.isArray(raw.sponsorBlock?.categories)
@@ -361,6 +373,43 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           return resetAdaptiveState();
         }
 
+        case MESSAGE_TYPES.SET_UNDETECTABLE_SITE: {
+          const host = normalizeHostname(msg.hostname);
+          if (!host) return { ok: false, error: 'Invalid hostname.' };
+          const settings = await getSettings();
+          if (msg.mode === null || msg.mode === 'default' || msg.mode === undefined) {
+            delete settings.undetectableMode.siteModes[host];
+          } else if (typeof msg.mode === 'boolean') {
+            settings.undetectableMode.siteModes[host] = msg.mode;
+          } else {
+            return { ok: false, error: 'Invalid mode. Expected true, false, or default.' };
+          }
+          await saveSettings(settings);
+          await syncScopedScripts(settings);
+          return { ok: true, settings };
+        }
+
+        case MESSAGE_TYPES.APPLY_STEALTH_COSMETIC_CSS: {
+          const tabId = sender?.tab?.id;
+          if (!Number.isInteger(tabId) || tabId < 0 || !chrome.scripting?.insertCSS) {
+            return { ok: false, error: 'Stealth CSS injection unavailable.' };
+          }
+          const frameIds = Number.isInteger(sender?.frameId) ? [sender.frameId] : [0];
+          const allowedFiles = new Set([
+            'rulesets/cosmetic/generic-core.css',
+            'rulesets/cosmetic/generic-extended.css',
+          ]);
+          const files = Array.isArray(msg.files) ? msg.files.filter((f) => allowedFiles.has(f)) : [];
+          const css = typeof msg.css === 'string' && msg.css.length <= 200000 ? msg.css : '';
+          for (const f of files) {
+            await chrome.scripting.insertCSS({ target: { tabId, frameIds }, files: [f], origin: 'AUTHOR' });
+          }
+          if (css.trim().length > 0) {
+            await chrome.scripting.insertCSS({ target: { tabId, frameIds }, css, origin: 'AUTHOR' });
+          }
+          return { ok: true, injectedFiles: files.length, injectedCss: css.trim().length > 0 };
+        }
+
         case MESSAGE_TYPES.CHECK_LINK_SAFETY: {
           const url = typeof msg.url === 'string' ? msg.url : '';
           const risk = assessWebsiteRisk({ url });
@@ -541,7 +590,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           const host = normalizeHostname(msg.hostname);
           if (!host) return { ok: false, error: 'Invalid hostname.' };
           const settings = await getSettings();
-          settings.siteRelaxed[host] = { cosmetic: true, extendedCosmetic: true, popups: true, youtube: true };
+          settings.siteRelaxed[host] = { cosmetic: true, extendedCosmetic: true, popups: true, youtube: true, undetectable: true };
           await saveSettings(settings);
           return { ok: true, settings, fixed: true };
         }
@@ -553,6 +602,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           delete settings.siteRelaxed[host];
           settings.allowlist = settings.allowlist.filter((h) => h !== host);
           await syncDynamicRulesAtomic(settings);
+          await syncScopedScripts(settings);
           await saveSettings(settings);
           return { ok: true, settings, restored: true };
         }
@@ -575,7 +625,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           }
           const settings = await getSettings();
           const cur = settings.siteRelaxed[host] || {};
-          for (const key of ['cosmetic', 'extendedCosmetic', 'popups', 'youtube']) {
+          for (const key of ['cosmetic', 'extendedCosmetic', 'popups', 'youtube', 'undetectable']) {
             if (typeof msg.relaxed[key] === 'boolean') cur[key] = msg.relaxed[key];
           }
           if (Object.values(cur).some(Boolean)) settings.siteRelaxed[host] = cur;
@@ -652,6 +702,19 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
             if (typeof p.adaptiveShield.enabled === 'boolean') settings.adaptiveShield.enabled = p.adaptiveShield.enabled;
             if (typeof p.adaptiveShield.autoApplyHighConfidence === 'boolean') settings.adaptiveShield.autoApplyHighConfidence = p.adaptiveShield.autoApplyHighConfidence;
             if (Number.isFinite(Number(p.adaptiveShield.pausedUntil))) settings.adaptiveShield.pausedUntil = Math.max(0, Number(p.adaptiveShield.pausedUntil));
+          }
+          if (p.undetectableMode && typeof p.undetectableMode === 'object' && !Array.isArray(p.undetectableMode)) {
+            if (typeof p.undetectableMode.enabled === 'boolean') {
+              settings.undetectableMode.enabled = p.undetectableMode.enabled;
+            }
+            if (p.undetectableMode.siteModes && typeof p.undetectableMode.siteModes === 'object' && !Array.isArray(p.undetectableMode.siteModes)) {
+              const clean = {};
+              for (const [rawHost, val] of Object.entries(p.undetectableMode.siteModes).slice(0, 500)) {
+                const h = normalizeHostname(rawHost);
+                if (h && typeof val === 'boolean') clean[h] = val;
+              }
+              settings.undetectableMode.siteModes = clean;
+            }
           }
           if (p.youtubeStudio && typeof p.youtubeStudio === 'object') {
             const ys = p.youtubeStudio;
@@ -743,6 +806,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           }
           settings.allowlist.sort();
           await syncDynamicRulesAtomic(settings);
+          await syncScopedScripts(settings);
           await saveSettings(settings);
           return { ok: true, settings, allowlisted: settings.allowlist.includes(host) };
         }

@@ -28,6 +28,7 @@ export const MODULE_REGISTRY = Object.freeze([
   { id: 'emergency_mode', name: 'Emergency Protection Mode', phase: 1.4, implemented: true, category: 'security', permissions: ['declarativeNetRequest', 'scripting'], summary: 'One-click restrictive shield preserving previous settings for clean restoration.' },
   // --- PLANNED (NOT ACTIVE) ---
   { id: 'adaptive_shield', name: 'Adaptive Shield (Local Incremental Learning)', phase: 2.0, implemented: true, category: 'core', permissions: ['scripting', 'storage'], summary: 'Local weighted incremental learner with shadow evaluation, user feedback, TTL expiration & one-click undo.' },
+  { id: 'undetectable_mode', name: 'Undetectable Mode', phase: 2.1, implemented: true, category: 'core', permissions: ['scripting', 'storage'], summary: 'Targeted anti-adblock compatibility layer for bait elements, ad-script stubs, fetch probes, warning overlays, stealth CSS, and YouTube enforcement dialogs.' },
   { id: 'twitch_shield', name: 'Twitch & Other Video Sites', phase: 3, implemented: false, category: 'video', permissions: ['scripting'], summary: 'Planned opt-in per-site video platform rules.' },
   { id: 'reader_mode', name: 'Reader Mode', phase: 3, implemented: false, category: 'productivity', permissions: ['activeTab', 'scripting'], summary: 'Planned on-demand article extractor.' },
   { id: 'dark_mode', name: 'Dark Mode', phase: 3, implemented: false, category: 'productivity', permissions: ['activeTab', 'scripting'], summary: 'Planned opt-in per-site dark CSS transform.' },

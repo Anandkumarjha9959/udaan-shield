@@ -54,7 +54,7 @@
             <span class="dot-ok"></span>
             <span>Private · Local-only</span>
           </div>
-          <div class="sb-ver" id="sb-version">Version 2.0.0</div>
+          <div class="sb-ver" id="sb-version">Version 2.1.0</div>
         </div>
       </aside>
 
@@ -263,6 +263,29 @@
               <p class="card-desc mb-12">Incremental online feature weights (uncalibrated local scoring weights — not probabilities).</p>
               <div id="as-weights-box" class="table-wrap"></div>
             </div>
+          </div>
+
+          <!-- Undetectable Mode (2.1.0 — Anti-Adblock Compatibility) -->
+          <div class="card" id="undetectable-card">
+            <div class="card-head">
+              <div>
+                <h3>Undetectable Mode</h3>
+                <p class="card-desc">Reduces ad-block detection while keeping ad blocking active. Never bypasses sign-in, paywalls, or subscriptions.</p>
+              </div>
+              <label class="oa-switch" aria-label="Toggle Undetectable Mode">
+                <input type="checkbox" id="opt-undetectable-enabled" />
+                <span class="oa-switch-track"></span>
+              </label>
+            </div>
+            <form id="form-um-site" class="inline-form mt-8">
+              <input id="input-um-host" type="text" placeholder="Per-site override, e.g. example.com" autocomplete="off" />
+              <select id="select-um-mode" aria-label="Site Undetectable Mode setting">
+                <option value="false">Disable on site</option>
+                <option value="true">Enable on site</option>
+              </select>
+              <button class="oa-btn primary sm" type="submit">Save site</button>
+            </form>
+            <ul id="um-sites-ul" class="chip-list"></ul>
           </div>
 
           <div class="card">
@@ -686,7 +709,7 @@
             <div class="about-hero">
               <img src="../assets/udaan-logo.svg" alt="UDAAN Shield logo" width="52" height="52" />
               <div>
-                <h3>UDAAN Shield <span id="about-version">v2.0.0</span></h3>
+                <h3>UDAAN Shield <span id="about-version">v2.1.0</span></h3>
                 <p class="card-desc">Built by <strong>Anand</strong> · <strong>UDAAN</strong>. Free, open-source browser protection licensed under <strong>GNU GPL-3.0-only</strong>. Zero telemetry, zero accounts, zero paid APIs.</p>
                 <div class="btn-row">
                   <a class="oa-btn secondary sm" href="https://udaan.live" target="_blank" rel="noopener noreferrer">udaan.live</a>

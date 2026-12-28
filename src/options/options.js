@@ -257,6 +257,8 @@ function renderState(res) {
   $('opt-yt-enabled').checked = settings.youtubeEnabled !== false;
   $('opt-popup-guard').checked = Boolean(settings.popupGuardEnabled);
   $('opt-adaptive-enabled').checked = settings.adaptiveShield?.enabled !== false;
+  $('opt-undetectable-enabled').checked = settings.undetectableMode?.enabled === true;
+  renderUndetectableSites(settings.undetectableMode?.siteModes || {});
   $('opt-auto-update').checked = settings.filterUpdates?.autoUpdate !== false;
   $('filter-update-status').textContent = settings.filterUpdates?.lastStatus || 'Using bundled offline protection lists';
 
@@ -497,6 +499,55 @@ $('opt-generic-cosmetic').addEventListener('change', () => patch({ genericCosmet
 $('opt-yt-enabled').addEventListener('change', () => patch({ youtubeEnabled: $('opt-yt-enabled').checked }));
 $('opt-popup-guard').addEventListener('change', () => patch({ popupGuardEnabled: $('opt-popup-guard').checked }));
 $('opt-adaptive-enabled').addEventListener('change', () => patch({ adaptiveShield: { enabled: $('opt-adaptive-enabled').checked } }));
+$('opt-undetectable-enabled').addEventListener('change', () => patch({ undetectableMode: { enabled: $('opt-undetectable-enabled').checked } }));
+
+function renderUndetectableSites(siteModes) {
+  const ul = $('um-sites-ul');
+  if (!ul) return;
+  ul.textContent = '';
+  const entries = Object.entries(siteModes || {}).sort(([a], [b]) => a.localeCompare(b));
+  if (entries.length === 0) {
+    const li = document.createElement('li');
+    li.className = 'muted';
+    li.textContent = 'No per-site overrides configured.';
+    ul.appendChild(li);
+    return;
+  }
+  for (const [host, mode] of entries) {
+    const li = document.createElement('li');
+    li.className = 'chip';
+    const label = document.createElement('span');
+    label.textContent = `${host} · ${mode ? 'ON' : 'OFF'}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', `Remove override for ${host}`);
+    btn.textContent = '×';
+    btn.addEventListener('click', async () => {
+      const res = await chrome.runtime.sendMessage({ type: MESSAGE_TYPES.SET_UNDETECTABLE_SITE, hostname: host, mode: 'default' });
+      if (res?.ok) { renderState({ ...latestState, settings: res.settings }); showToast(`Removed override for ${host}`); }
+      else showToast(res?.error || 'Could not remove override.', true);
+    });
+    li.append(label, btn);
+    ul.appendChild(li);
+  }
+}
+
+$('form-um-site').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const hostInput = $('input-um-host');
+  const host = hostInput.value.trim();
+  if (!host) return;
+  const mode = $('select-um-mode').value === 'true';
+  const res = await chrome.runtime.sendMessage({ type: MESSAGE_TYPES.SET_UNDETECTABLE_SITE, hostname: host, mode });
+  if (res?.ok) {
+    hostInput.value = '';
+    renderState({ ...latestState, settings: res.settings });
+    showToast(`Saved ${host} (${mode ? 'ON' : 'OFF'})`);
+  } else {
+    showToast(res?.error || 'Invalid website hostname.', true);
+  }
+});
+
 $('opt-auto-update').addEventListener('change', () => patch({ filterUpdates: { autoUpdate: $('opt-auto-update').checked } }));
 
 $('btn-update-filters').addEventListener('click', async () => {
